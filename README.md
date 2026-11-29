@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 231,749 bytes,
-  SHA-256 `053da4a4084bcc48368863823ae14275751e7e896a8d95e080981b6c45974318`
+- `entry.png` — the rendered page, 1024×1024, 232,411 bytes,
+  SHA-256 `508a4c578fe56b04ef98ad9213e4fc4237138646bb51c10c061613c466aa51b7`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -60,8 +60,14 @@ reference newspaper 100% and must not be submitted.
   map, DATE CHECK, HOW SURE, footer) — all headlines, list items and
   box text legible, no badge or number on top of any scene except the
   intended number badge (top-left) and fact badge (top-right), no
-  overlap. Headlines 1–13 each carry a thin navy box hugging the
-  headline text only (briefs 14–35 have none). Three small defects
+  overlap. Cards 1–13 each carry a thick black box (~3 px) around the
+  whole card — scene, city/tag header, headline, summary, WHY IT
+  MATTERS line (heroes only), "Mana's summary" line and OFFICIAL
+  badge — drawn exactly as Mana marked it on the entry with a black
+  marker (29 Nov 2026 ~20:52 WIB); neighbouring cards share a box
+  side so each row's edges run continuous, the sidebar and briefs
+  14–35 have none. The earlier thin navy boxes hugging only the
+  headline text were removed. Three small defects
   found in the first render and fixed: card 6 ("Mana's summary" +
   OFFICIAL one line lower than its row-mates) — its summary was
   shortened to 2 lines so the row aligns; badge 13 covered 1–2 stars

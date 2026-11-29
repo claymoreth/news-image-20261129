@@ -122,33 +122,24 @@ def official_pill(d, x_right, y):
     return w
 
 
-def headline_box(d, x, y, headline, f, maxw, lh, pad=3, bpad=2):
-    """Draw a thin navy box hugging the headline text, then the text.
+def card_box(d, x0, y0, x1, y1):
+    """Thick black box around one whole card (Mana's marker-box style).
 
-    The box follows the ink bounding box of the wrapped lines (max 2),
-    so it hugs the headline itself — not the whole card or scene.
-    Returns the y after the headline block (same as text_block).
+    Lines are centred on the card boundary (width 3), drawn AFTER the
+    card content so the box sits on the card edge, not over its text.
+    Adjacent cards share an edge by passing the same coordinate.
     """
-    lines = wrap(d, headline, f, maxw)[:2]
-    top = None
-    bottom = None
-    right = x
-    for i, ln in enumerate(lines):
-        bb = d.textbbox((x, y + i * lh), ln, font=f)
-        top = bb[1] if top is None else min(top, bb[1])
-        bottom = bb[3] if bottom is None else max(bottom, bb[3])
-        right = max(right, bb[2])
-    d.rectangle([x - pad, top - pad, right + pad, bottom + bpad],
-                outline=NAVY, width=1)
-    for i, ln in enumerate(lines):
-        d.text((x, y + i * lh), ln, font=f, fill=INK)
-    return y + len(lines) * lh
+    BLACK = (0, 0, 0)
+    d.line([(x0, y0), (x1, y0)], fill=BLACK, width=3)
+    d.line([(x0, y1), (x1, y1)], fill=BLACK, width=3)
+    d.line([(x0, y0), (x0, y1)], fill=BLACK, width=3)
+    d.line([(x1, y0), (x1, y1)], fill=BLACK, width=3)
 
 
 def card_body(d, x, y, w, headline, summary, why=None,
               hf_size=15, sf_size=11):
-    y = headline_box(d, x, y, headline, font(SERIF_B, hf_size), w,
-                     hf_size + 3)
+    y = text_block(d, x, y, headline, font(SERIF_B, hf_size), INK, w,
+                   hf_size + 3, max_lines=2)
     y += 2
     y = text_block(d, x, y, summary, font(SANS, sf_size), (60, 60, 60), w,
                    sf_size + 3, max_lines=3)
@@ -1114,6 +1105,12 @@ def main():
         fact_badge(d, x + hw - 4, hero_y + 22, fact)
         card_body(d, x, hero_y + 102, hw - 4, hl, sm, why=why,
                   hf_size=16, sf_size=11)
+    # thick black marker boxes, one per hero card (Mana's sketch):
+    # adjacent heroes share the mid-gap edge; hero 3 stops 2px short
+    # of the sidebar (its box edge sits mid-gap, sidebar NOT boxed).
+    card_box(d, M, hero_y, M + hw, hero_y + hero_h)
+    card_box(d, M + hw, hero_y, M + 2 * hw, hero_y + hero_h)
+    card_box(d, M + 2 * hw, hero_y, M + 3 * hw + 6, hero_y + hero_h)
     # sidebar
     sx = W - M - side_w
     d.rectangle([sx, hero_y, W - M, hero_y + hero_h], fill=NAVY)
@@ -1147,9 +1144,14 @@ def main():
             fact_badge(d, x + cw - 5, y0 + 20, fact)
             card_body(d, x + 3, y0 + 66, cw - 8, hl, sm,
                       hf_size=13, sf_size=10)
-        if r == 0:
-            d.line([M, y0 + row_h - 4, W - M, y0 + row_h - 4],
-                   fill=(200, 190, 170), width=1)
+    # thick black marker boxes, one per card 4-13: cell bounds, so
+    # neighbours share a vertical side and each row's top/bottom
+    # edge runs continuous. (The old faint row-0 divider line is
+    # gone — the box edges replace it.)
+    for r in range(2):
+        y0 = hero_end + 8 + r * row_h
+        for c in range(5):
+            card_box(d, M + c * cw, y0, M + (c + 1) * cw, y0 + row_h)
     cards_end = hero_end + 8 + 2 * row_h
 
     # 9. Bottom: briefs left, map right
