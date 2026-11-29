@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,643 bytes,
-  SHA-256 `2475146b1a3e14edd94987a9e94c79e07ddc7575858537c4ea30a9ab2f03f5b5`
+- `entry.png` — the rendered page, 1024×1024, 232,619 bytes,
+  SHA-256 `d6aa7577e37aad844d74264374d0080eb9567b37ffd185f42ef5797bb6e58977`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -65,13 +65,13 @@ reference newspaper 100% and must not be submitted.
   MATTERS line (heroes only), "Mana's summary" line and OFFICIAL
   badge — drawn exactly as Mana marked it on the entry with a black
   marker (29 Nov 2026 ~20:52 WIB); neighbouring cards share a box
-  side so each row's edges run continuous, and the "THE DAY IN
-  NUMBERS" sidebar carries the same 3px black box around the whole
-  column (29 Nov 2026 ~21:28 WIB, Mana: "tambahkan garis di kolom
-  the day in numbers, itu sudah saya kasih contoh garis hitam") —
-  its left side shares hero 3's box right edge so the divider stays
-  3px, its bottom line sits on paper below the navy column exactly
-  as Mana sketched it; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
+  side so each row's edges run continuous. The "THE DAY IN NUMBERS"
+  sidebar briefly carried the same 3px black box around the whole
+  column (29 Nov 2026 ~21:28 WIB) but it was REMOVED on Mana's order
+  of ~21:41 WIB — the line he drew was a defect, not a keeper (see
+  "Sidebar box removed" below) — so the sidebar is plain navy again,
+  with only hero 3's box right edge (columns 809–811) dividing it
+  from the KYIV hero; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
   headline text were removed. Three small defects
   found in the first render and fixed: card 6 ("Mana's summary" +
   OFFICIAL one line lower than its row-mates) — its summary was
@@ -126,6 +126,27 @@ reference newspaper 100% and must not be submitted.
   sides). Render 2× byte-identical (SHA-256 above); copier re-tested
   from `/tmp` with a fake `MAKEFUN_BOT_DIR` (exit 0, output SHA
   matches the source).
+- Sidebar box REMOVED (29 Nov 2026 ~21:41 WIB, Mana: "garis yang saya
+  buat itu garis cacat, ubah warna nya seperti background bawaan"):
+  the line Mana drew along the sidebar's base was a defect — a rough
+  marker scribble, not a line to keep — so the whole 3px black box
+  around the "THE DAY IN NUMBERS" sidebar was deleted (the single
+  `card_box` call for the sidebar in `render.py`; the 3 hero boxes
+  and the 10 card 4–13 boxes are untouched). The sidebar is plain
+  navy again: title, all six numbers and their captions unchanged.
+  Verified with PIL against the previous render: only 1,911 pixels
+  changed, all inside the old box-border zone (x 811–1013, y 137–375),
+  every one of them black before and navy (1,270) or paper (641)
+  after; the sidebar's former top edge is navy, its former bottom
+  edge is navy above / paper below with no black line, its former
+  right edge is navy; hero 3's box right edge (columns 809–811)
+  still runs 100% black along the full hero height, so the divider
+  between KYIV and the sidebar is unchanged. Cards 1–13 boxes
+  re-verified (hero 1 top row and card 4 top row 100% black) and all
+  22 brief numbers 14–35 re-probed: dominant pixel still exactly
+  each number's region colour. Render 2× byte-identical (SHA-256
+  above); copier re-tested from `/tmp` with a fake `MAKEFUN_BOT_DIR`
+  (exit 0, output SHA matches the source).
 - Brief numbers in colour (29 Nov 2026 ~21:35 WIB, Mana: "nomor 14-35
   kasih warna warni"): each brief number 14–35 is now coloured with
   its story region's tab colour — 14–16 MENA red/maroon (168,30,38),

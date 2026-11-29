@@ -1143,15 +1143,6 @@ def main():
         yy += 18
         d.text((sx + 10, yy), cap, font=fcap, fill=(200, 205, 215))
         yy += 15
-    # thick black marker box around the whole sidebar too (Mana's
-    # sketch, 29 Nov ~21:28 WIB: black line along the sidebar's base,
-    # "tambahkan garis di kolom the day in numbers"). Left edge shares
-    # hero 3's box right edge (mid-gap); top/right/bottom edges sit on
-    # the sidebar's own bounds. Sidebar content already keeps >=7px
-    # clear of every side (title 7px below the top line, numbers 11px
-    # inside the left line, captions end 13px above the bottom line),
-    # so no inset change is needed.
-    card_box(d, M + 3 * hw + 6, hero_y, W - M, hero_y + hero_h)
     hero_end = hero_y + hero_h
 
     # 8. Cards 4-13, 2 rows x 5 cols
