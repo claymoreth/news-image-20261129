@@ -1091,19 +1091,25 @@ def main():
            fill=(255, 255, 255))
 
     # 6-7. Heroes 1-3 + numbers sidebar
+    # Content inset: each hero's content starts 4px inside its box left
+    # edge and is 256px wide, so the 3px box lines keep >=2px of paper
+    # from every glyph (the old content grid stepped hw+4 while the box
+    # grid steps hw, so hero 1's header started ON its left line and
+    # hero 2's tag/badge ended ON its right line). Header sits 2px
+    # below the box top so the top line clears the capitals by 2px.
     hero_y = 138
     hero_h = 236
     side_w = 200
     heroes_w = CW - side_w - 8
     hw = heroes_w / 3
     for i, (city, tag, fact, hl, sm, why) in enumerate(HEROES):
-        x = M + i * (hw + 4)
-        header_row(d, x, hero_y, hw - 4, city, tag)
-        sc = S(d, x, hero_y + 18, x + hw - 4, hero_y + 96)
+        hx = M + i * hw + 4
+        header_row(d, hx, hero_y + 2, 256, city, tag)
+        sc = S(d, hx, hero_y + 18, hx + 256, hero_y + 96)
         SCENES[i](sc)
-        num_badge(d, x + 13, hero_y + 31, i + 1)
-        fact_badge(d, x + hw - 4, hero_y + 22, fact)
-        card_body(d, x, hero_y + 102, hw - 4, hl, sm, why=why,
+        num_badge(d, hx + 13, hero_y + 31, i + 1)
+        fact_badge(d, hx + 256, hero_y + 22, fact)
+        card_body(d, hx, hero_y + 102, 256, hl, sm, why=why,
                   hf_size=16, sf_size=11)
     # thick black marker boxes, one per hero card (Mana's sketch):
     # adjacent heroes share the mid-gap edge; hero 3 stops 2px short
@@ -1129,6 +1135,10 @@ def main():
     hero_end = hero_y + hero_h
 
     # 8. Cards 4-13, 2 rows x 5 cols
+    # Content inset 4px (was 3px) + header 2px below the box top, so
+    # the 3px box lines keep >=2px of paper from every glyph on the
+    # left and top sides (old inset left only 1px of paper on the left
+    # and 0px on top). Right edges unchanged, so right gaps stay 3px.
     cw = CW / 5
     row_h = 160
     for r in range(2):
@@ -1137,12 +1147,12 @@ def main():
             i = r * 5 + c
             city, tag, fact, hl, sm = CARDS[i]
             x = M + c * cw
-            header_row(d, x + 3, y0, cw - 8, city, tag)
-            sc = S(d, x + 3, y0 + 16, x + cw - 5, y0 + 60)
+            header_row(d, x + 4, y0 + 2, cw - 9, city, tag)
+            sc = S(d, x + 4, y0 + 16, x + cw - 5, y0 + 60)
             SCENES[3 + i](sc)
-            num_badge(d, x + 16, y0 + 29, 4 + i)
+            num_badge(d, x + 17, y0 + 29, 4 + i)
             fact_badge(d, x + cw - 5, y0 + 20, fact)
-            card_body(d, x + 3, y0 + 66, cw - 8, hl, sm,
+            card_body(d, x + 4, y0 + 66, cw - 9, hl, sm,
                       hf_size=13, sf_size=10)
     # thick black marker boxes, one per card 4-13: cell bounds, so
     # neighbours share a vertical side and each row's top/bottom

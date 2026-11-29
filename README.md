@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,411 bytes,
-  SHA-256 `508a4c578fe56b04ef98ad9213e4fc4237138646bb51c10c061613c466aa51b7`
+- `entry.png` — the rendered page, 1024×1024, 232,289 bytes,
+  SHA-256 `1198bc8a1433254d4a7b127e2e2a30e68a8de48300aad8514a0f0de603429480`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -81,5 +81,29 @@ reference newspaper 100% and must not be submitted.
   map pins 3 (Kyiv) and 1 (Riyadh) were hidden behind pins 6 and 13 —
   nudges reworked and re-verified; the DATE CHECK box had a gap between
   its intro and its items — box height now follows the intro text.
+- Box-line clearance fix (29 Nov 2026 ~21:03 WIB, Mana: "garis nya masih
+  cacat, menutup kalimat sedikit, tolong perbaiki"): the 3px box lines
+  still touched text — measured on the ref2 render, hero 1's "RIYADH"
+  started ON its left line (overlap), hero 2's "QUAKE" tag and badge
+  ended ON its right line (overlap), hero 3's tag/badge sat 0px from
+  its right line, every card's header capitals sat 0px below its top
+  line, and cards 4–13 had only 1px left of their city names (the
+  "Mana's summary" line was NOT the problem — it already cleared the
+  bottom line by 14–37px). Fix: card content stepped back from the
+  lines instead of moving the lines — every hero's content now starts
+  4px inside its box left edge at 256px wide (the old content grid
+  stepped hw+4 while the box grid steps hw, which caused the hero
+  left/right touches), cards 4–13 use a 4px left inset (was 3px), and
+  every header sits 2px below its box top. Box positions, width (3px),
+  stories, numbers, and layout are unchanged. Measured after the fix
+  (PIL textbbox, per card, all four sides): every side keeps >=2px of
+  clean paper from every glyph (heroes: left/top 2px, right 2–8px,
+  bottom 18–37px; cards 4–13: left/top 2px, right 3–4px, bottom
+  14–30px); no headline, summary, or WHY IT MATTERS line re-wrapped
+  into truncation. Verified by 2–5× zoom crops (heroes, hero 1/2/3
+  edges, cards 4, 6, 13, both card-row bottoms) plus a full-page read:
+  no letter touched or covered by any box line. Render 2× byte-identical
+  (SHA-256 above); copier tested from `/tmp` with a fake
+  `MAKEFUN_BOT_DIR` (exit 0, output SHA matches the source).
 - This entry is NOT submitted yet — submission only on Mana's fresh
   GAS SUBMIT after prereview.
