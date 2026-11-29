@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,289 bytes,
-  SHA-256 `1198bc8a1433254d4a7b127e2e2a30e68a8de48300aad8514a0f0de603429480`
+- `entry.png` — the rendered page, 1024×1024, 232,314 bytes,
+  SHA-256 `7c8d941d559b6d219058a16cadbd11fadfadd3e9ee55b8b3b6bae8049f449ba4`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -65,8 +65,13 @@ reference newspaper 100% and must not be submitted.
   MATTERS line (heroes only), "Mana's summary" line and OFFICIAL
   badge — drawn exactly as Mana marked it on the entry with a black
   marker (29 Nov 2026 ~20:52 WIB); neighbouring cards share a box
-  side so each row's edges run continuous, the sidebar and briefs
-  14–35 have none. The earlier thin navy boxes hugging only the
+  side so each row's edges run continuous, and the "THE DAY IN
+  NUMBERS" sidebar carries the same 3px black box around the whole
+  column (29 Nov 2026 ~21:28 WIB, Mana: "tambahkan garis di kolom
+  the day in numbers, itu sudah saya kasih contoh garis hitam") —
+  its left side shares hero 3's box right edge so the divider stays
+  3px, its bottom line sits on paper below the navy column exactly
+  as Mana sketched it; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
   headline text were removed. Three small defects
   found in the first render and fixed: card 6 ("Mana's summary" +
   OFFICIAL one line lower than its row-mates) — its summary was
@@ -105,5 +110,21 @@ reference newspaper 100% and must not be submitted.
   no letter touched or covered by any box line. Render 2× byte-identical
   (SHA-256 above); copier tested from `/tmp` with a fake
   `MAKEFUN_BOT_DIR` (exit 0, output SHA matches the source).
+- Sidebar box (29 Nov 2026 ~21:28 WIB, Mana: "tambahkan garis di kolom
+  the day in numbers, itu sudah saya kasih contoh garis hitam"): the
+  same 3px black box now surrounds the whole "THE DAY IN NUMBERS"
+  sidebar — title, all six numbers and their captions. Its left side
+  shares hero 3's box right edge (mid-gap), so the divider stays 3px
+  (verified: columns 809–811 black, 808 paper, 812 navy — no 5px
+  merged band); the bottom line is black on the cream paper below
+  the navy column, as Mana sketched it. Sidebar content needed no
+  inset change: measured with PIL textbbox, every side keeps >=7px
+  of clear space from every glyph (top 7px, left 11px, right 22px,
+  bottom 13px); all four box edges are 100% black pixels. Cards
+  1–13, briefs 14–35, map, DATE CHECK, HOW SURE, and footer are
+  unchanged (all 13 card boxes re-verified 100% black on all four
+  sides). Render 2× byte-identical (SHA-256 above); copier re-tested
+  from `/tmp` with a fake `MAKEFUN_BOT_DIR` (exit 0, output SHA
+  matches the source).
 - This entry is NOT submitted yet — submission only on Mana's fresh
   GAS SUBMIT after prereview.
