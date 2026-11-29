@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 231,579 bytes,
-  SHA-256 `5a3fc96ccd6f2f4cc8076247f8d79d498838a84329398a1c39737192c5d96f60`
+- `entry.png` — the rendered page, 1024×1024, 231,749 bytes,
+  SHA-256 `053da4a4084bcc48368863823ae14275751e7e896a8d95e080981b6c45974318`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -60,7 +60,16 @@ reference newspaper 100% and must not be submitted.
   map, DATE CHECK, HOW SURE, footer) — all headlines, list items and
   box text legible, no badge or number on top of any scene except the
   intended number badge (top-left) and fact badge (top-right), no
-  overlap. Three defects found in the first render and fixed: the Kyiv
+  overlap. Headlines 1–13 each carry a thin navy box hugging the
+  headline text only (briefs 14–35 have none). Three small defects
+  found in the first render and fixed: card 6 ("Mana's summary" +
+  OFFICIAL one line lower than its row-mates) — its summary was
+  shortened to 2 lines so the row aligns; badge 13 covered 1–2 stars
+  of the EU flag in the Tbilisi scene — the flag was shifted right;
+  map labels "ATLANTIC" and "PACIFIC OCEAN" were partly covered by
+  pins 8 and 11 — both labels moved to open ocean (South Atlantic /
+  South Pacific) and re-verified clear.
+  Earlier defects fixed in the first render: the Kyiv
   hero summary and the Duterte card summary were truncated mid-sentence
   (2-line cap) — cap raised to 3 lines and the layout rebalanced;
   map pins 3 (Kyiv) and 1 (Riyadh) were hidden behind pins 6 and 13 —
