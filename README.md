@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,589 bytes,
-  SHA-256 `00d192194d3c543a9bc7901870d490f68ec0dd1ac33d650f5489f81960ddc533`
+- `entry.png` — the rendered page, 1024×1024, 232,673 bytes,
+  SHA-256 `e598e37c7cf58224b56e35ad6bc9fbcea1edf9dd2c13004b2c880a0cb8f66bb6`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -187,5 +187,27 @@ reference newspaper 100% and must not be submitted.
   inside the two number columns — nothing else moved. Render 2×
   byte-identical (SHA-256 above); copier re-tested from `/tmp` with a
   fake `MAKEFUN_BOT_DIR` (exit 0, output SHA matches the source).
+- SUNDAY IN UTC strip now NAVY (29 Nov 2026 ~21:55 WIB, Mana: "pakai
+  gambar ini dan gambar the day in numbers ada warna hitam di
+  background tolong samakan dengan warna navi"): Mana sent a close-up
+  of the "THE DAY IN NUMBERS" sidebar and said its background had
+  black in it that should match the navy. Investigation with PIL
+  showed the sidebar fill itself was already NAVY (16, 28, 51) — zero
+  black pixels inside it — but the "SUNDAY IN UTC" strip directly
+  above it was filled (30, 30, 30), a neutral dark grey that reads as
+  black next to the blue navy sidebar. The strip fill is now NAVY
+  (16, 28, 51), the same navy as the sidebar and the footer, so the
+  whole dark area above and beside the sidebar is one uniform navy.
+  The strip's GOLD "SUNDAY IN UTC" label and white ticker stay
+  readable on navy. Verified with PIL: the strip region holds 0
+  (30, 30, 30) pixels and 19,124 NAVY pixels; the sidebar interior
+  still holds 0 black pixels; a pixel diff against the previous render
+  shows only 22,892 changed pixels, all inside the strip (x 12–1012,
+  y 112–134) — nothing else moved. The (30, 30, 30) colour still
+  appears inside the illustrated scenes (building/window details drawn
+  by the scene helpers) — those are artwork, not background, and were
+  deliberately left alone. Render 2× byte-identical (SHA-256 above);
+  copier re-tested from `/tmp` with a fake `MAKEFUN_BOT_DIR` (exit 0,
+  output SHA matches the source).
 - This entry is NOT submitted yet — submission only on Mana's fresh
   GAS SUBMIT after prereview.

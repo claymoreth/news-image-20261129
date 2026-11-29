@@ -1113,8 +1113,11 @@ def main():
                font=f, fill=(255, 255, 255))
 
     # 5. SUNDAY IN UTC strip (no invented times)
+    # Fill is NAVY (Mana 29 Nov ~21:55 WIB: the (30,30,30) dark-grey
+    # strip above the sidebar read as BLACK in the sidebar background;
+    # make it the same navy as the sidebar itself).
     y = 112
-    d.rectangle([M, y, W - M, y + 22], fill=(30, 30, 30))
+    d.rectangle([M, y, W - M, y + 22], fill=NAVY)
     d.text((M + 8, y + 4), "SUNDAY IN UTC", font=font(SANS_B, 11), fill=GOLD)
     d.text((M + 130, y + 4), UTC_ITEMS, font=font(SANS, 11),
            fill=(255, 255, 255))
