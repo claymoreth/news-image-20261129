@@ -1038,6 +1038,15 @@ TABS = [("M. EAST & N. AFRICA", 5, (168, 30, 38)),
         ("SE ASIA", 5, (0, 90, 160)),
         ("AFRICA & OCEANIA", 5, (100, 100, 100))]
 
+# Brief number -> region tab color (Mana order 29 Nov 21:35 WIB:
+# "nomor 14-35 kasih warna warni"). Counts match the BRIEFS grouping
+# (MENA 3, Europe 2, N. America 3, Latin America 3, E. & S. Asia 4,
+# SE Asia 4, Africa & Oceania 3); index n-14. Only the number is
+# colored; city + brief text stay INK.
+BRIEF_COLORS = ([TABS[0][2]] * 3 + [TABS[1][2]] * 2 + [TABS[2][2]] * 3 +
+                [TABS[3][2]] * 3 + [TABS[4][2]] * 4 + [TABS[5][2]] * 4 +
+                [TABS[6][2]] * 3)
+
 UTC_ITEMS = ("LA quake shakes coast · Saudi intercepts Houthi missiles · "
              "Russia-Ukraine drone strikes · Duterte ICC trial begins")
 
@@ -1199,7 +1208,7 @@ def main():
         row = idx % 11
         x = M + col * col_w
         y = by + 24 + row * row_h2
-        d.text((x, y), f"{n}.", font=fbn, fill=RED)
+        d.text((x, y), f"{n}.", font=fbn, fill=BRIEF_COLORS[n - 14])
         d.text((x + 24, y), city + " —", font=fbn, fill=INK)
         cx = x + 24 + d.textlength(city + " — ", font=fbn)
         d.text((cx, y), hl, font=fb, fill=INK)

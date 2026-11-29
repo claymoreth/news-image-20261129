@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,314 bytes,
-  SHA-256 `7c8d941d559b6d219058a16cadbd11fadfadd3e9ee55b8b3b6bae8049f449ba4`
+- `entry.png` — the rendered page, 1024×1024, 232,643 bytes,
+  SHA-256 `2475146b1a3e14edd94987a9e94c79e07ddc7575858537c4ea30a9ab2f03f5b5`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -126,5 +126,18 @@ reference newspaper 100% and must not be submitted.
   sides). Render 2× byte-identical (SHA-256 above); copier re-tested
   from `/tmp` with a fake `MAKEFUN_BOT_DIR` (exit 0, output SHA
   matches the source).
+- Brief numbers in colour (29 Nov 2026 ~21:35 WIB, Mana: "nomor 14-35
+  kasih warna warni"): each brief number 14–35 is now coloured with
+  its story region's tab colour — 14–16 MENA red/maroon (168,30,38),
+  17–18 EUROPE navy (16,28,51), 19–21 N. AMERICA purple (110,60,130),
+  22–24 LATIN AMERICA teal (20,120,120), 25–28 E. & S. ASIA green
+  (46,125,70), 29–32 SE ASIA blue (0,90,160), 33–35 AFRICA & OCEANIA
+  grey (100,100,100). Only the number is coloured; city and brief
+  text stay INK. Verified with PIL: the dominant pixel of every one
+  of the 22 numbers is exactly its region colour, and a pixel diff
+  against the previous render shows only 1,245 changed pixels, all
+  inside the two number columns — nothing else moved. Render 2×
+  byte-identical (SHA-256 above); copier re-tested from `/tmp` with a
+  fake `MAKEFUN_BOT_DIR` (exit 0, output SHA matches the source).
 - This entry is NOT submitted yet — submission only on Mana's fresh
   GAS SUBMIT after prereview.
