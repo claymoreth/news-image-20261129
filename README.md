@@ -29,8 +29,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,619 bytes,
-  SHA-256 `d6aa7577e37aad844d74264374d0080eb9567b37ffd185f42ef5797bb6e58977`
+- `entry.png` — the rendered page, 1024×1024, 232,589 bytes,
+  SHA-256 `00d192194d3c543a9bc7901870d490f68ec0dd1ac33d650f5489f81960ddc533`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -66,12 +66,13 @@ reference newspaper 100% and must not be submitted.
   badge — drawn exactly as Mana marked it on the entry with a black
   marker (29 Nov 2026 ~20:52 WIB); neighbouring cards share a box
   side so each row's edges run continuous. The "THE DAY IN NUMBERS"
-  sidebar briefly carried the same 3px black box around the whole
-  column (29 Nov 2026 ~21:28 WIB) but it was REMOVED on Mana's order
-  of ~21:41 WIB — the line he drew was a defect, not a keeper (see
-  "Sidebar box removed" below) — so the sidebar is plain navy again,
-  with only hero 3's box right edge (columns 809–811) dividing it
-  from the KYIV hero; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
+  sidebar carries the same 3px box around the whole column — first
+  black (29 Nov 2026 ~21:28 WIB), removed on Mana's order of ~21:41 WIB,
+  then RESTORED on his correction of ~21:47 WIB ("bukan lu ilangin
+  garis nya dodol") in the page-background cream PAPER (246, 241, 229)
+  instead of black (see "Sidebar box restored in cream" below) — its
+  left side shares hero 3's box right edge, so that shared edge is now
+  cream too; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
   headline text were removed. Three small defects
   found in the first render and fixed: card 6 ("Mana's summary" +
   OFFICIAL one line lower than its row-mates) — its summary was
@@ -147,6 +148,32 @@ reference newspaper 100% and must not be submitted.
   each number's region colour. Render 2× byte-identical (SHA-256
   above); copier re-tested from `/tmp` with a fake `MAKEFUN_BOT_DIR`
   (exit 0, output SHA matches the source).
+- Sidebar box RESTORED IN CREAM (29 Nov 2026 ~21:47 WIB, Mana: "bukan
+  lu ilangin garis nya dodol"): Mana corrected the 21:41 WIB removal —
+  the box was never meant to disappear, only its colour was meant to
+  change to the page background ("garis yang saya buat itu garis cacat,
+  ubah warna nya seperti background bawaan"). So the 3px box around the
+  whole "THE DAY IN NUMBERS" sidebar is back at the ref4 geometry
+  (x 810–1012, y 138–374), drawn by a new `sidebar_box` helper in
+  `render.py`, but in PAPER cream (246, 241, 229) — the definition of
+  the page/card background in the renderer — instead of black (CREAM
+  (238, 226, 196) is only the map-land fill, not the page background).
+  The cream frame reads as a light border on the dark navy sidebar;
+  its bottom row merges with the cream paper below, as expected.
+  Sidebar content did not move: measured with PIL textbbox, every side
+  keeps >=2px of clear space from every glyph (top 7px, left 11px,
+  right 22px, bottom 13px from the box inner edge; 6/10/22/13px of
+  fully clear pixels). Verified with PIL against the ref6 render: only
+  1,983 pixels changed, all inside the box zone (x 809–1012, y 137–375)
+  — 1,270 navy → cream, 713 black → cream — and nothing else moved;
+  all four box sides are 100% PAPER pixels. Cards 4–13 keep 100% black
+  on all four sides and heroes 1–2 likewise; hero 3's right edge is
+  now cream because it shares the sidebar box's left edge (the same
+  coordinates, drawn cream per Mana's order), and 5 corner pixels of
+  hero 3's top/bottom edges where the two boxes meet are cream too —
+  every other hero-3 edge pixel stays black. Render 2× byte-identical
+  (SHA-256 above); copier re-tested from `/tmp` with a fake
+  `MAKEFUN_BOT_DIR` (exit 0, output SHA matches the source).
 - Brief numbers in colour (29 Nov 2026 ~21:35 WIB, Mana: "nomor 14-35
   kasih warna warni"): each brief number 14–35 is now coloured with
   its story region's tab colour — 14–16 MENA red/maroon (168,30,38),

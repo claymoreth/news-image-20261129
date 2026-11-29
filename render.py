@@ -136,6 +136,26 @@ def card_box(d, x0, y0, x1, y1):
     d.line([(x1, y0), (x1, y1)], fill=BLACK, width=3)
 
 
+def sidebar_box(d, x0, y0, x1, y1):
+    """Thick 3px box around the whole THE DAY IN NUMBERS sidebar, in
+    PAPER cream (Mana correction 29 Nov ~21:47 WIB: "bukan lu ilangin
+    garis nya dodol" — the box STAYS, only its colour changes from
+    black to the page background, PAPER = (246, 241, 229), the
+    definition of the page/card background in this file; CREAM
+    (238, 226, 196) is only the map-land fill, not the page
+    background). Same geometry as the ref4 black box (x 810-1012,
+    y 138-374). Lines are centred on the sidebar boundary (width 3),
+    drawn AFTER the sidebar content. Its left edge shares hero 3's
+    box right edge, so that shared edge turns cream too; every other
+    card 1-13 box stays black. Sidebar content already keeps >=2px
+    clear of every side (measured with PIL textbbox).
+    """
+    d.line([(x0, y0), (x1, y0)], fill=PAPER, width=3)
+    d.line([(x0, y1), (x1, y1)], fill=PAPER, width=3)
+    d.line([(x0, y0), (x0, y1)], fill=PAPER, width=3)
+    d.line([(x1, y0), (x1, y1)], fill=PAPER, width=3)
+
+
 def card_body(d, x, y, w, headline, summary, why=None,
               hf_size=15, sf_size=11):
     y = text_block(d, x, y, headline, font(SERIF_B, hf_size), INK, w,
@@ -1143,6 +1163,10 @@ def main():
         yy += 18
         d.text((sx + 10, yy), cap, font=fcap, fill=(200, 205, 215))
         yy += 15
+    # thick PAPER-cream box around the whole sidebar (Mana correction
+    # 29 Nov ~21:47 WIB: the box stays — only its colour changes from
+    # black to the page background; ref4 geometry unchanged).
+    sidebar_box(d, M + 3 * hw + 6, hero_y, W - M, hero_y + hero_h)
     hero_end = hero_y + hero_h
 
     # 8. Cards 4-13, 2 rows x 5 cols
