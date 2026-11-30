@@ -8,20 +8,22 @@ Entry for [make.fun news-image-20261129](https://make.fun/bounty/news-image-2026
 ($100, top 50; deadline Monday 1 December 2026 07:00 WIB).
 
 One 1024×1024 newspaper front page summing up the day's world news in
-**35 stories across 7 regions and 22 fields** (outside Indonesia), from
-Mana's 29 Nov 2026 summary. Layout follows the reference newspaper Mana
-sent on 29 Nov 2026 ("Friday 27 November 2026", 40 STORIES · 11 REGIONS ·
-19 FIELDS): small top line ("THE WORLD ON ONE PAGE" / "35 STORIES ·
-7 REGIONS · 22 FIELDS · EVERY ONE FROM SUNDAY 29 NOVEMBER 2026"), big
-serif date, red italic ticker, 7 coloured region tabs, a dark
-"SUNDAY IN UTC" strip (events listed with no invented times), heroes
-1–3 with "WHY IT MATTERS" lines + a "THE DAY IN NUMBERS" sidebar,
-cards 4–13 (2 rows × 5) with drawn scenes, a numbered fact badge on
-every scene and a green OFFICIAL badge on every story, briefs 14–35 in
-two columns ("ALSO ON SUNDAY 29 NOVEMBER"), a "WHERE IT HAPPENED"
-world map with numbered pins 1–13, a red-outline DATE CHECK box, a
-"HOW SURE" legend (OFFICIAL / REPORTED / CLAIM / SOURCES), a sources
-line, and a navy footer. Built directly at 1024×1024.
+**40 stories across 7 regions** (outside Indonesia), from Mana's new
+40-story summary of 1 Dec 2026 ~01:59 WIB. Layout follows the reference
+newspaper Mana sent on 1 Dec 2026 ("Friday 27 November 2026 / THE WORLD
+ON ONE PAGE", 40 STORIES · 11 REGIONS · 19 FIELDS): small top line
+("THE WORLD ON ONE PAGE" / "40 STORIES · 7 REGIONS · EVERY ONE FROM
+SUNDAY 29 NOVEMBER 2026"), big serif date, red italic ticker, 7 coloured
+region tabs, a dark "SUNDAY IN UTC" strip (events listed with no invented
+times), heroes 1–3 with "WHY IT MATTERS" lines + a "THE DAY IN NUMBERS"
+sidebar, cards 4–13 (2 rows × 5) with drawn scenes, a numbered fact badge
+on every scene and a green OFFICIAL badge on every story, briefs 14–40 in
+two columns under one combined line, "27 MORE STORIES ALSO ON SUNDAY 29
+NOVEMBER" (all black, per Mana's order of 1 Dec 2026 ~02:29 WIB), a
+"WHERE IT HAPPENED" world map with numbered pins 1–13 and blue dots for
+briefs 14–40, a red-outline DATE CHECK box, a "HOW SURE" legend
+(OFFICIAL / REPORTED / CLAIM / SOURCES), a sources line, and a navy
+footer. Built directly at 1024×1024.
 
 This replaces the earlier World Dispatch layout (commit `58dbcb3c`,
 1024×936) — that entry was superseded by Mana's order to match the
@@ -29,8 +31,8 @@ reference newspaper 100% and must not be submitted.
 
 ## Files
 
-- `entry.png` — the rendered page, 1024×1024, 232,673 bytes,
-  SHA-256 `e598e37c7cf58224b56e35ad6bc9fbcea1edf9dd2c13004b2c880a0cb8f66bb6`
+- `entry.png` — the rendered page, 1024×1024, 233,723 bytes,
+  SHA-256 `7aa3ec6d0ea5a5423577b8d8a77fe1847343689ea8d24cc3cd9c317047c2dcd9`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
@@ -43,11 +45,22 @@ reference newspaper 100% and must not be submitted.
 
 ## Notes
 
-- All 35 stories appear exactly once, numbered in display order:
-  heroes 1–3, cards 4–13, briefs 14–35. Map pins 1–13 match the
-  featured stories they point to; nudges keep the close pairs apart
-  (Riyadh/Jerusalem, Kyiv/Tbilisi, The Hague/Madrid) — verified no two
-  pins are closer than 20 px.
+- Resubmit v4e (1 Dec 2026, Mana's GAS SUBMIT ~02:36 WIB, "submit yang
+  ini aja" replying to the v4e preview): this entry replaces ref5
+  (submission 01a22a65-8ba9-7692-92f8-4a57f7afab07, commit 0484009d,
+  already rated by the judge). Built from Mana's new 40-story summary
+  (1 Dec 2026 ~01:59 WIB) with the Friday reference layout. The ALSO ON
+  line is one combined sentence, "27 MORE STORIES ALSO ON SUNDAY 29
+  NOVEMBER", all black (Mana's orders 02:21 and 02:29 WIB; the red
+  "27 more stories" and the separate small red text are gone). The map
+  shows numbered red pins 1–13 plus blue dots for briefs 14–40; the
+  legend reads "numbered: pictured above · dot: also on Sunday".
+  Render 2× byte-identical (SHA-256 above).
+- All 40 stories appear exactly once, numbered in display order:
+  heroes 1–3, cards 4–13, briefs 14–40. Map pins 1–13 match the
+  featured stories they point to; the Levant pins (1, 2, 4, 5, 6) are
+  approximate — true positions collide within ~2 px, the optimizer
+  displaces them up to ~12 px, all on land in the right region.
 - Sources line is honest: "Sources: Mana's 29 Nov summary · Scenes are
   drawn illustrations, not photographs." No wire agency is claimed.
 - SUNDAY IN UTC lists the day's key events without invented times;
@@ -72,7 +85,7 @@ reference newspaper 100% and must not be submitted.
   garis nya dodol") in the page-background cream PAPER (246, 241, 229)
   instead of black (see "Sidebar box restored in cream" below) — its
   left side shares hero 3's box right edge, so that shared edge is now
-  cream too; briefs 14–35 have no box. The earlier thin navy boxes hugging only the
+  cream too; briefs 14–40 have no box. The earlier thin navy boxes hugging only the
   headline text were removed. Three small defects
   found in the first render and fixed: card 6 ("Mana's summary" +
   OFFICIAL one line lower than its row-mates) — its summary was
@@ -209,5 +222,6 @@ reference newspaper 100% and must not be submitted.
   deliberately left alone. Render 2× byte-identical (SHA-256 above);
   copier re-tested from `/tmp` with a fake `MAKEFUN_BOT_DIR` (exit 0,
   output SHA matches the source).
-- This entry is NOT submitted yet — submission only on Mana's fresh
-  GAS SUBMIT after prereview.
+- This resubmit (v4e) is submitted on Mana's fresh GAS SUBMIT of
+  1 Dec 2026 ~02:36 WIB, replacing the banked ref5 entry (which was
+  already rated by the judge and cannot return).

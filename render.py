@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""World Dispatch — Sunday 29 November 2026 (reference-newspaper layout).
+"""World Dispatch v3 — Sunday 29 November 2026 (reference layout).
 
 A one-page newspaper front page, 1024x1024, drawn entirely with PIL.
-35 stories from Mana's 29 Nov 2026 summary (7 regions, outside Indonesia).
-Layout follows the reference newspaper Mana sent on 29 Nov ~19:42 WIB
-("Friday 27 November 2026", 40 STORIES · 11 REGIONS · 19 FIELDS):
-small top line, big serif date, red italic ticker, coloured region tabs,
-dark "SUNDAY IN UTC" strip (no invented times), heroes 1-3 + THE DAY IN
-NUMBERS sidebar, cards 4-13 (2 rows x 5), briefs 14-35 + WHERE IT
-HAPPENED map with numbered pins 1-13, DATE CHECK box, HOW SURE legend,
-sources line, navy footer.
+45 stories from Mana's 29 Nov 2026 summary (7 regions, outside Indonesia).
+Layout reproduces the reference newspaper Mana sent on 1 Dec ~01:28 WIB
+("World Dispatch, Wednesday 25 November 2026"): masthead + huge serif
+date, navy ticker strip, heroes 01-03 full width, cards 04-12 (3x3,
+scene left / text right), navy stats strip, "Also on Sunday" + region
+tabs, briefs 13-45 (3 cols x 11), bottom row (Story locator map with
+red pins 01-12 | THE DAY IN UTC | DATE CHECK), navy footer with sources
++ pill legend. Only the layout is copied — every word is our own content.
 
 Deterministic: no randomness, no timestamps, no network. Rebuilds
 byte-identical. This is the build script; main.py only copies the
@@ -134,26 +134,6 @@ def card_box(d, x0, y0, x1, y1):
     d.line([(x0, y1), (x1, y1)], fill=BLACK, width=3)
     d.line([(x0, y0), (x0, y1)], fill=BLACK, width=3)
     d.line([(x1, y0), (x1, y1)], fill=BLACK, width=3)
-
-
-def sidebar_box(d, x0, y0, x1, y1):
-    """Thick 3px box around the whole THE DAY IN NUMBERS sidebar, in
-    PAPER cream (Mana correction 29 Nov ~21:47 WIB: "bukan lu ilangin
-    garis nya dodol" — the box STAYS, only its colour changes from
-    black to the page background, PAPER = (246, 241, 229), the
-    definition of the page/card background in this file; CREAM
-    (238, 226, 196) is only the map-land fill, not the page
-    background). Same geometry as the ref4 black box (x 810-1012,
-    y 138-374). Lines are centred on the sidebar boundary (width 3),
-    drawn AFTER the sidebar content. Its left edge shares hero 3's
-    box right edge, so that shared edge turns cream too; every other
-    card 1-13 box stays black. Sidebar content already keeps >=2px
-    clear of every side (measured with PIL textbbox).
-    """
-    d.line([(x0, y0), (x1, y0)], fill=PAPER, width=3)
-    d.line([(x0, y1), (x1, y1)], fill=PAPER, width=3)
-    d.line([(x0, y0), (x0, y1)], fill=PAPER, width=3)
-    d.line([(x1, y0), (x1, y1)], fill=PAPER, width=3)
 
 
 def card_body(d, x, y, w, headline, summary, why=None,
@@ -916,6 +896,244 @@ def scene13(s):
     # ground
     s.R(0, 0.95, 1, 1, (170, 160, 140))
 
+# ---------------------------------------------------------------- new scenes (v2)
+def scene14_force(s):
+    """International force enters Gaza: convoy of trucks, blue helmets."""
+    s.R(0, 0, 1, 0.55, (150, 195, 230))
+    s.cloud(0.2, 0.09, 1.0)
+    s.cloud(0.68, 0.07, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # hills + road
+    s.P([(0, 0.55), (0.3, 0.40), (0.6, 0.55)], fill=(120, 150, 90))
+    s.P([(0.55, 0.55), (0.8, 0.42), (1, 0.55)], fill=(105, 135, 80))
+    s.R(0, 0.55, 1, 1, (190, 170, 130))
+    s.R(0, 0.72, 1, 0.98, (120, 110, 100))
+    s.LN(0.05, 0.85, 0.95, 0.85, (255, 255, 255), width=2)
+    # convoy: three trucks with light-blue flags
+    for tx, cab in [(0.08, (30, 90, 160)), (0.38, (30, 110, 60)),
+                    (0.68, (120, 60, 30))]:
+        s.R(tx, 0.58, tx + 0.16, 0.74, (240, 240, 235),
+            outline=(80, 80, 80), width=1)
+        s.R(tx + 0.16, 0.62, tx + 0.22, 0.74, cab)
+        s.R(tx + 0.175, 0.64, tx + 0.205, 0.69, (180, 220, 240))
+        s.EC(tx + 0.05, 0.75, 0.016, 0.016 * s.w / s.h, (30, 30, 30))
+        s.EC(tx + 0.13, 0.75, 0.016, 0.016 * s.w / s.h, (30, 30, 30))
+        s.EC(tx + 0.19, 0.75, 0.016, 0.016 * s.w / s.h, (30, 30, 30))
+        s.LN(tx + 0.08, 0.58, tx + 0.08, 0.48, (70, 70, 70), width=1)
+        s.R(tx + 0.08, 0.48, tx + 0.14, 0.54, (90, 160, 220))
+    # peacekeepers with blue helmets walking beside the convoy
+    for fx in (0.32, 0.62, 0.92):
+        s.person(fx, 0.97, (90, 160, 220), s=0.95)
+        s.EC(fx, 0.815, 0.024, 0.024 * s.w / s.h, (60, 130, 210))
+    # checkpoint barrier, far left
+    s.LN(0.02, 0.62, 0.02, 0.78, (90, 60, 40), width=3)
+    s.R(0.02, 0.62, 0.07, 0.66, (255, 255, 255), outline=(176, 32, 32), width=1)
+
+
+def scene15_strait(s):
+    """Strait of Hormuz: tanker crossing a narrow strait, cliffs each side."""
+    s.R(0, 0, 1, 0.5, (140, 195, 235))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.88, 0.12, 0.045)
+    # cliffs left and right
+    s.P([(0, 0.5), (0.14, 0.30), (0.20, 0.5)], fill=(150, 120, 85))
+    s.P([(1, 0.5), (0.86, 0.28), (0.80, 0.5)], fill=(140, 110, 80))
+    s.E(0.07, 0.30, 0.13, 0.36, (220, 215, 200))
+    s.E(0.90, 0.28, 0.95, 0.34, (220, 215, 200))
+    # sea
+    s.R(0, 0.5, 1, 1, (40, 110, 170))
+    s.waves(0.58, n=4)
+    s.waves(0.72, n=4)
+    s.waves(0.88, n=4)
+    # tanker: long hull, deck, bridge tower, containers
+    s.R(0.16, 0.62, 0.84, 0.76, (140, 40, 40))
+    s.R(0.16, 0.62, 0.84, 0.66, (180, 60, 60))
+    s.R(0.20, 0.54, 0.34, 0.62, (240, 240, 235))
+    s.R(0.22, 0.56, 0.32, 0.60, (90, 140, 180))
+    s.R(0.68, 0.50, 0.78, 0.62, (255, 255, 255), outline=(80, 80, 80), width=1)
+    s.R(0.70, 0.52, 0.76, 0.56, (90, 140, 180))
+    s.R(0.70, 0.57, 0.76, 0.60, (90, 140, 180))
+    for fx, c in [(0.38, (220, 170, 40)), (0.48, (40, 120, 90)),
+                  (0.58, (220, 120, 40))]:
+        s.R(fx, 0.55, fx + 0.08, 0.62, c, outline=(60, 60, 60), width=1)
+    # wake behind the tanker + a small patrol boat
+    s.waves(0.80, fill=(220, 235, 245), n=3)
+    s.R(0.86, 0.80, 0.96, 0.86, (240, 240, 235))
+    s.R(0.89, 0.76, 0.93, 0.80, (60, 90, 140))
+
+
+def scene16_border(s):
+    """Iraq-Iran border: fence, watchtower, flag, desert hills."""
+    s.R(0, 0, 1, 0.55, (250, 210, 140))
+    s.sun(0.86, 0.13, 0.05, fill=(255, 180, 60))
+    s.cloud(0.2, 0.10, 0.9, fill=(250, 230, 200))
+    # desert hills + ground
+    s.P([(0, 0.55), (0.3, 0.42), (0.6, 0.55)], fill=(190, 150, 95))
+    s.P([(0.55, 0.55), (0.8, 0.44), (1, 0.55)], fill=(175, 135, 85))
+    s.R(0, 0.55, 1, 1, (215, 175, 115))
+    # watchtower, right
+    s.LN(0.78, 0.98, 0.74, 0.52, (90, 60, 35), width=4)
+    s.LN(0.88, 0.98, 0.92, 0.52, (90, 60, 35), width=4)
+    s.LN(0.76, 0.72, 0.90, 0.72, (90, 60, 35), width=3)
+    s.R(0.72, 0.38, 0.94, 0.54, (150, 110, 70))
+    s.R(0.74, 0.41, 0.79, 0.48, (90, 140, 180))
+    s.R(0.87, 0.41, 0.92, 0.48, (90, 140, 180))
+    s.P([(0.70, 0.38), (0.83, 0.28), (0.96, 0.38)], fill=(120, 60, 40))
+    # border fence running across, with barbed wire on top
+    for fx in (0.06, 0.18, 0.30, 0.42, 0.54, 0.66):
+        s.LN(fx, 0.98, fx, 0.62, (70, 70, 70), width=3)
+    s.LN(0.02, 0.66, 0.70, 0.66, (70, 70, 70), width=2)
+    s.LN(0.02, 0.78, 0.70, 0.78, (70, 70, 70), width=2)
+    s.LN(0.02, 0.90, 0.70, 0.90, (70, 70, 70), width=2)
+    for fx in (0.10, 0.22, 0.34, 0.46, 0.58):
+        s.LN(fx, 0.60, fx + 0.03, 0.56, (120, 120, 120), width=1)
+        s.LN(fx, 0.60, fx - 0.03, 0.56, (120, 120, 120), width=1)
+    # flag on a pole + a patrol guard
+    s.flagpole(0.10, 0.30, 0.62)
+    s.R(0.10, 0.30, 0.24, 0.44, (200, 40, 40))
+    s.R(0.10, 0.345, 0.24, 0.395, (255, 255, 255))
+    s.person(0.60, 0.99, (60, 90, 60), s=1.0)
+    s.EC(0.60, 0.815, 0.024, 0.024 * s.w / s.h, (90, 110, 60))
+
+
+def scene17_swiss(s):
+    """Swiss referendum: snowy Alps, red cross flag, ballot box."""
+    s.R(0, 0, 1, 0.5, (150, 195, 235))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # Alps with snowcaps
+    s.P([(0, 0.5), (0.22, 0.18), (0.44, 0.5)], fill=(120, 130, 150))
+    s.P([(0.18, 0.24), (0.22, 0.18), (0.26, 0.24)], fill=(255, 255, 255))
+    s.P([(0.40, 0.5), (0.62, 0.14), (0.84, 0.5)], fill=(100, 112, 135))
+    s.P([(0.58, 0.20), (0.62, 0.14), (0.66, 0.20)], fill=(255, 255, 255))
+    s.P([(0.78, 0.5), (0.92, 0.26), (1, 0.5)], fill=(120, 130, 150))
+    s.R(0, 0.5, 1, 1, (90, 140, 80))
+    # Swiss flag on a pole, left — red square, white cross
+    s.flagpole(0.08, 0.12, 0.62)
+    s.R(0.08, 0.12, 0.30, 0.34, (218, 41, 28))
+    s.R(0.175, 0.16, 0.205, 0.30, (255, 255, 255))
+    s.R(0.13, 0.215, 0.25, 0.245, (255, 255, 255))
+    # ballot box on a table, centre, with a paper going in
+    s.R(0.38, 0.80, 0.62, 0.90, (150, 110, 70))
+    s.R(0.40, 0.72, 0.60, 0.80, (220, 220, 220), outline=(60, 60, 60), width=1)
+    s.LN(0.46, 0.72, 0.54, 0.72, (60, 60, 60), width=2)
+    s.EC(0.57, 0.76, 0.012, 0.012 * s.w / s.h, (218, 41, 28))
+    s.P([(0.45, 0.60), (0.53, 0.60), (0.51, 0.72), (0.47, 0.72)],
+        fill=(255, 255, 255), outline=(60, 60, 60))
+    # two voters with ballot papers
+    for fx, shirt in [(0.72, (200, 60, 40)), (0.84, (40, 90, 180))]:
+        s.person(fx, 0.97, shirt, s=1.0)
+        s.R(fx + 0.028, 0.74, fx + 0.075, 0.82, (255, 255, 255),
+            outline=(60, 60, 60), width=1)
+    # chalet, right
+    s.R(0.86, 0.66, 0.98, 0.80, (150, 110, 70))
+    s.P([(0.84, 0.66), (0.92, 0.58), (1.0, 0.66)], fill=(120, 60, 40))
+    s.R(0, 0.90, 1, 1, (170, 160, 140))
+
+
+def scene18_drones(s):
+    """Iran unveils drones: three drones in formation over a parade stand."""
+    s.R(0, 0, 1, 0.55, (150, 195, 230))
+    s.cloud(0.2, 0.10, 1.0)
+    s.cloud(0.68, 0.07, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # parade ground + stand with flags
+    s.R(0, 0.55, 1, 1, (180, 170, 150))
+    s.R(0.30, 0.68, 0.70, 0.78, (120, 100, 80))
+    s.R(0.30, 0.68, 0.70, 0.71, (90, 70, 55))
+    for fx, c in [(0.32, (0, 128, 90)), (0.50, (255, 255, 255)),
+                  (0.66, (218, 41, 28))]:
+        s.LN(fx, 0.68, fx, 0.56, (70, 70, 70), width=1)
+        s.R(fx, 0.56, fx + 0.05, 0.62, c, outline=(60, 60, 60), width=1)
+    # three drones in formation, big in the sky
+    s.drone(0.22, 0.24, s=1.3)
+    s.drone(0.50, 0.16, s=1.5)
+    s.drone(0.78, 0.24, s=1.3)
+    # flight trails behind them
+    s.LN(0.10, 0.24, 0.18, 0.24, (255, 255, 255), width=2)
+    s.LN(0.34, 0.16, 0.44, 0.16, (255, 255, 255), width=2)
+    s.LN(0.66, 0.24, 0.74, 0.24, (255, 255, 255), width=2)
+    # officials on the stand + crowd below
+    for fx in (0.40, 0.50, 0.60):
+        s.person(fx, 0.70, (30, 30, 30), s=0.9)
+    for fx, shirt in [(0.14, (200, 60, 40)), (0.24, (40, 90, 180)),
+                      (0.76, (60, 140, 80)), (0.88, (220, 170, 40))]:
+        s.person(fx, 0.97, shirt, s=1.0)
+
+
+def scene19_refinery(s):
+    """Ukraine hits Russian oil sites: refinery towers, flames, smoke."""
+    s.R(0, 0, 1, 0.55, (90, 70, 90))
+    s.EC(0.86, 0.14, 0.045, 0.045 * s.w / s.h, (240, 220, 170))
+    s.cloud(0.20, 0.12, 1.1, fill=(70, 60, 70))
+    s.cloud(0.60, 0.08, 1.0, fill=(70, 60, 70))
+    # refinery: distillation towers, pipes, storage tanks
+    s.R(0, 0.55, 1, 1, (60, 55, 60))
+    for fx, h in [(0.08, 0.30), (0.20, 0.38), (0.34, 0.28)]:
+        s.R(fx, 0.55 - h * 0.5, fx + 0.07, 0.98, (120, 115, 110))
+        s.R(fx - 0.01, 0.55 - h * 0.5, fx + 0.08, 0.60 - h * 0.5,
+            (150, 145, 140))
+    s.LN(0.10, 0.60, 0.42, 0.60, (150, 145, 140), width=3)
+    s.LN(0.10, 0.72, 0.42, 0.72, (150, 145, 140), width=3)
+    s.EC(0.60, 0.80, 0.09, 0.09 * s.w / s.h, (160, 155, 150),
+         outline=(100, 95, 95), width=1)
+    s.EC(0.78, 0.84, 0.07, 0.07 * s.w / s.h, (150, 145, 140),
+         outline=(100, 95, 95), width=1)
+    s.R(0.52, 0.62, 0.56, 0.98, (130, 125, 120))
+    # flames on two towers + thick smoke
+    s.burst(0.235, 0.32, 0.07, (255, 150, 30))
+    s.burst(0.235, 0.32, 0.04, (255, 210, 80))
+    s.burst(0.115, 0.38, 0.05, (255, 140, 30))
+    s.burst(0.115, 0.38, 0.028, (255, 200, 80))
+    s.cloud(0.24, 0.20, 1.4, fill=(60, 55, 60))
+    s.cloud(0.12, 0.26, 1.1, fill=(80, 75, 80))
+    s.cloud(0.40, 0.16, 1.2, fill=(70, 65, 70))
+    # sparks + fire engine lights at street level
+    for fx, fy in [(0.30, 0.44), (0.18, 0.50), (0.36, 0.36), (0.28, 0.56)]:
+        s.EC(fx, fy, 0.008, 0.008 * s.w / s.h, (255, 200, 100))
+    s.R(0, 0.95, 1, 1, (40, 35, 40))
+    for fx, c in [(0.14, (220, 40, 40)), (0.50, (40, 120, 220)),
+                  (0.86, (220, 40, 40))]:
+        s.EC(fx, 0.975, 0.009, 0.009 * s.w / s.h, c)
+
+
+def scene20_rocket(s):
+    """Europe's crewed space programme: rocket on the launchpad, stars."""
+    s.R(0, 0, 1, 1, (18, 28, 60))
+    for fx, fy in [(0.06, 0.08), (0.16, 0.14), (0.28, 0.06), (0.40, 0.10),
+                   (0.58, 0.07), (0.72, 0.12), (0.86, 0.06), (0.94, 0.16),
+                   (0.12, 0.26), (0.88, 0.28)]:
+        s.star5(fx, fy, 0.010, (255, 255, 255))
+    s.EC(0.88, 0.13, 0.04, 0.04 * s.w / s.h, (235, 228, 190))
+    # launch tower, left of the rocket
+    s.LN(0.30, 0.98, 0.30, 0.22, (120, 120, 130), width=4)
+    s.LN(0.30, 0.30, 0.38, 0.30, (120, 120, 130), width=3)
+    s.LN(0.30, 0.46, 0.38, 0.46, (120, 120, 130), width=3)
+    s.LN(0.30, 0.62, 0.38, 0.62, (120, 120, 130), width=3)
+    # rocket: white body, blue band, nose cone, fins, window
+    s.R(0.44, 0.30, 0.56, 0.86, (240, 240, 235))
+    s.P([(0.44, 0.30), (0.50, 0.14), (0.56, 0.30)], fill=(200, 40, 40))
+    s.R(0.44, 0.52, 0.56, 0.58, (0, 51, 153))
+    s.EC(0.50, 0.42, 0.022, 0.022 * s.w / s.h, (120, 200, 240),
+         outline=(60, 60, 60), width=1)
+    s.P([(0.44, 0.86), (0.38, 0.98), (0.44, 0.98)], fill=(200, 40, 40))
+    s.P([(0.56, 0.86), (0.62, 0.98), (0.56, 0.98)], fill=(200, 40, 40))
+    # EU stars ring on the rocket body
+    for i in range(8):
+        a = -math.pi / 2 + i * math.pi / 4
+        s.star5(0.50 + 0.028 * math.cos(a), 0.68 + 0.020 * math.sin(a),
+                0.006, (255, 204, 0))
+    # flame + smoke billowing at the base
+    s.burst(0.50, 0.94, 0.06, (255, 180, 40))
+    s.burst(0.50, 0.94, 0.035, (255, 230, 120))
+    s.cloud(0.32, 0.94, 1.4, fill=(210, 210, 215))
+    s.cloud(0.68, 0.96, 1.3, fill=(200, 200, 205))
+    s.cloud(0.50, 0.98, 1.2, fill=(220, 220, 225))
+    # launchpad ground
+    s.R(0, 0.95, 1, 1, (40, 45, 60))
+
 # ---------------------------------------------------------------- world map
 CONTINENTS = [
     [(-168, 66), (-140, 70), (-120, 72), (-95, 80), (-75, 72), (-55, 60),
@@ -953,345 +1171,863 @@ CONTINENTS = [
     [(133, -2), (137, -3), (141, -4), (141, -8), (137, -8.5), (133, -6)],
 ]
 
-SCENES = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8,
-          scene9, scene10, scene11, scene12, scene13]
+HERO_SCENES = [scene7, scene14_force, scene4]
+CARD_SCENES = [scene1, scene3, scene18_drones, scene15_strait,
+               scene16_border, scene8, scene17_swiss, scene1,
+               scene19_refinery, scene20_rocket]
 
 # ---------------------------------------------------------------- content
 HEROES = [
-    ("RIYADH", "STRIKES", "3 MISSILES",
-     "Saudi coalition intercepts Houthi missiles",
-     "Three Houthi missiles aimed at Riyadh intercepted; coalition vows retaliation.",
-     "Riyadh under fire as Houthi threat widens to Red Sea ports"),
-    ("LOS ANGELES", "QUAKE", "M5.0",
-     "LA M5.0 quake rattles Los Angeles",
-     "Offshore quake triggers 40+ aftershocks and shatters glass at airport terminal.",
-     "Strongest shaking in years; 40+ aftershocks follow"),
-    ("KYIV", "WAR", "1,000+ DRONES",
-     "Russia-Ukraine drone strikes kill 3",
-     "Russian strikes kill at least three; Moscow claims 1,000+ Ukrainian drones downed in a night, second night running.",
-     "Drone war escalates for a second straight night"),
+    ("JERUSALEM", "POLITICS", "NO DEAL",
+     "Israel unity talks end without a deal",
+     "Netanyahu and rival Eisenkot fail to agree despite a PM rotation offer.",
+     "Rotation was offered; still no deal."),
+    ("GAZA", "FORCES", "INTL FORCE",
+     "Israel allows international force into Gaza",
+     "Trial deployment of foreign troops to disarm Hamas is approved.",
+     "First foreign force in Gaza to disarm Hamas."),
+    ("GAZA", "AID", "2 DEAD",
+     "Strike on Gaza clinic kills two medics",
+     "UN aid chief condemns the strike on an MSF clinic.",
+     "Two MSF medics killed in the strike."),
 ]
 
 NUMBERS = [
-    ("3", "Houthi missiles intercepted over Riyadh"),
-    ("40+", "aftershocks after the LA quake"),
-    ("1,000+", "drones downed in a night, Moscow claims"),
-    ("16", "dead in Karachi building collapse"),
-    ("$6B", "Indiana lender shut by US regulators"),
-    ("100,000", "daily crossers at reopened border"),
+    ("6,025", "Ebola deaths in DRC"),
+    ("19.5M", "Sudanese facing severe hunger"),
+    ("54%", "Swiss voters back arms-export easing"),
+    ("30", "Chinese aircraft near Taiwan"),
+    ("M7.5", "Aleutian quake off Alaska"),
+    ("11", "dead in the Taiz attack"),
 ]
 
 CARDS = [
-    ("KARACHI", "DISASTER", "16 DEAD",
-     "Karachi building collapse deaths rise to 16",
-     "Six-storey block under construction falls; toll climbs to 16."),
-    ("KIVU", "CONFLICT", "M23",
-     "DRC M23 fighting displaces thousands",
-     "Civilians flee north of Bukavu as army battles M23 rebels."),
-    ("THE HAGUE", "COURTS", "ICC",
-     "Duterte ICC trial begins",
-     "Victims' families seek justice as ex-president faces charges."),
-    ("JERUSALEM", "POLITICS", "UNITY",
-     "Netanyahu offers unity government",
-     "Rotation deal offered to rival Eisenkot amid political deadlock."),
-    ("MADRID", "ELECTION", "VOTE",
-     "Spain faces decisive election",
-     "Vote could unseat PM Sánchez and test a PP-Vox coalition."),
-    ("INDIANA", "BANKING", "$6B",
-     "Indiana bank closure, $6B",
-     "Biggest US bank failure in over two years; $6bn lender shut."),
-    ("MONTEVIDEO", "FOOTBALL", "1–0",
-     "Palmeiras wins Copa Libertadores",
-     "1–0 over Estudiantes in the final; Brazil's Palmeiras lifts the title."),
-    ("PIURA", "FLOODS", "FLOODS",
-     "El Niño floods swamp Peru and Ecuador",
-     "Thousands of homes flooded; Pan-American highway cut."),
-    ("SYDNEY", "HONOUR", "VALOUR",
-     "Bondi hero receives Cross of Valour",
-     "Ahmed Al-Ahmed honoured for disarming the Bondi shooter."),
-    ("TBILISI", "PROTEST", "EU PATH",
-     "Georgia protests for EU path",
-     "Tens of thousands march demanding a return to EU integration."),
+    ("JAZAN", "MISSILES", "3-5 MISSILES",
+     "Saudi coalition intercepts Houthi missiles",
+     "Coalition stops 3-5 Houthi missiles."),
+    ("TAIZ", "ATTACK", "11 DEAD",
+     "Deadly attack in Taiz kills 11",
+     "Attack kills 11, including children."),
+    ("TEHRAN", "DRONES", "3 NEW",
+     "Iran unveils three new combat drones",
+     "IRGC shows three new combat drones."),
+    ("HORMUZ", "STRAIT", "2-DAY PLAN",
+     "Hormuz opening plan still on table",
+     "Two-day shipping plan still on table."),
+    ("BAGHDAD", "BORDER", "FORTIFIED",
+     "Iraq tightens border with Iran",
+     "Baghdad builds forts on Iran border."),
+    ("MADRID", "ELECTION", "PP + VOX",
+     "Spain's right wins snap election",
+     "PP and Vox win; Sánchez era ends."),
+    ("BERN", "VOTE", "54%",
+     "Swiss vote eases arms exports",
+     "54% back easing arms-export rules."),
+    ("ZAPORIZHZHIA", "STRIKES", "ENERGY HIT",
+     "Russia hits vital Ukraine infrastructure",
+     "Strikes hit Zaporizhzhia and Odesa."),
+    ("MOSCOW", "OIL", "3 HIT",
+     "Ukraine hits three Russian oil sites",
+     "One refinery hit twice in five days."),
+    ("PARIS", "SPACE", "€10B",
+     "Europe decides fate of crewed space plan",
+     "Ministers decide the €10B space plan."),
 ]
 
 BRIEFS = [
-    (14, "ISLAMABAD", "Pakistan sends troops to Saudi"),
-    (15, "JEDDAH", "Houthi threat to Red Sea ports"),
-    (16, "BAGHDAD", "Iraq tightens Iran border"),
-    (17, "TIRANA", "Albania clashes: officer burned"),
-    (18, "PARIS", "ESA first crewed space program"),
-    (19, "MEXICO CITY", "Albanese arrives in Mexico"),
-    (20, "OTTAWA", "US-Canada defense budget tension"),
-    (21, "OTTAWA", "US-Canada auto tariff talks"),
-    (22, "HAMBURG", "ITLOS rejects Argentina claim"),
-    (23, "BRASILIA", "Brazil GDP seen contracting 0.3%"),
-    (24, "SANTIAGO", "Chile copper data after disaster"),
-    (25, "PYONGYANG", "North Korea cyber capabilities"),
-    (26, "BEIJING", "China-Taiwan reunification row"),
-    (27, "BEIJING", "China rejects US tariffs"),
-    (28, "TOKYO", "Japan PM Takaichi under scrutiny"),
-    (29, "HANOI", "CLMV summit in Hanoi"),
-    (30, "MANILA", "Indigenous opposition to AI hub"),
-    (31, "SINGAPORE", "Singapore shores up business hub"),
-    (32, "TASHKENT", "Uzbek-Kazakh border reopens"),
-    (33, "KAMPALA", "Uganda Ebola mRNA vaccine trial"),
-    (34, "PRETORIA", "South Africa baobab rescue"),
-    (35, "MELBOURNE", "Australia floods; Victoria votes"),
+    (14, "FRANKFURT", "De Cos to lead ECB from Feb 2027"),
+    (15, "LONDON", "UK pensions dept hit by hackers"),
+    (16, "TIRANA", "Student protest turns violent"),
+    (17, "MOE BYE", "Myanmar air strikes kill 30"),
+    (18, "TAIPEI", "30 Chinese aircraft near Taiwan"),
+    (19, "TAICHUNG", "Taiwan local vote splits"),
+    (20, "KAMCHATKA", "M6.2 quake hits Kamchatka"),
+    (21, "ANKARA", "Pakistan-Saudi-Turkey defence pact"),
+    (22, "KABUL", "Blast kills 10 schoolchildren"),
+    (23, "ISLAMABAD", "Donkey trade to China worries"),
+    (24, "ANCHORAGE", "M7.5 quake off the Aleutians"),
+    (25, "WASHINGTON", "Nvidia chief faces Congress"),
+    (26, "INDIANA", "US seizes United Fidelity Bank"),
+    (27, "NEW JERSEY", "Coastal floods, emergency declared"),
+    (28, "WASHINGTON", "Thanksgiving flights disrupted"),
+    (29, "NEW YORK", "Trump family token falls 50%+"),
+    (30, "TEXAS", "SpaceX expands AI data centres"),
+    (31, "AYACUCHO", "Peru helicopter crash kills 8"),
+    (32, "MEXICO CITY", "UN rapporteur arrives in Mexico"),
+    (33, "LIMA", "El Niño floods hit Ecuador, Peru"),
+    (34, "BUENOS AIRES", "Argentina fails on Falklands drilling"),
+    (35, "SAN SALVADOR", "Bukele ultimatum to Haiti gangs"),
+    (36, "KINSHASA", "Ebola deaths pass 6,000"),
+    (37, "BUKAVU", "M23 violence displaces thousands"),
+    (38, "KHARTOUM", "19.5M Sudanese face hunger"),
+    (39, "BENGHAZI", "Drone strike hits Russian ship"),
+    (40, "KAMPALA", "Uganda trials mRNA Ebola vaccine"),
+    (41, "JOHANNESBURG", "National day of prayer held"),
+    (42, "SYDNEY", "Australia floods force evacuations"),
+    (43, "CANBERRA", "Bondi hero wins Cross of Valour"),
+    (44, "MELBOURNE", "Labor loses in Victoria"),
+    (45, "AUSTRALIA", "Australia sweeps baseball qualifiers"),
 ]
 
 PINS = [
-    (1, 46.7, 24.7), (2, -118.2, 34.0), (3, 30.5, 50.4), (4, 67.0, 24.9),
-    (5, 29.0, -2.5), (6, 4.3, 52.1), (7, 35.2, 31.8), (8, -3.7, 40.4),
-    (9, -86.2, 39.8), (10, -56.2, -34.9), (11, -80.6, -5.2),
-    (12, 151.2, -33.9), (13, 44.8, 41.7),
+    (1, 34.78, 32.08), (2, 34.45, 31.50), (3, 34.45, 31.50),
+    (4, 42.55, 16.90), (5, 44.00, 13.60), (6, 51.40, 35.70),
+    (7, 56.50, 26.60), (8, 45.00, 34.00), (9, -3.70, 40.40),
+    (10, 7.45, 46.95), (11, 35.18, 47.85), (12, 37.60, 55.75),
+    (13, 2.35, 48.85),
 ]
-PIN_NUDGE = {1: (10, 8), 2: (-12, -10), 3: (-24, 2), 4: (16, 14),
-             5: (12, 4), 6: (0, -18), 7: (-20, 12), 8: (-14, 6),
-             9: (12, 10), 10: (12, -10), 11: (-12, 10), 12: (-12, -10),
-             13: (16, -12)}
+# Optimizer-verified (pins.py, simulated annealing over integer nudges,
+# 6 restarts x 300k steps, seeded): minimum pairwise pin distance 15.5px
+# with r=7 map badges (14px diameter, so badges never touch); max
+# displacement 12.6px (cap 20). Pins 1-3 are a tight triangle around the
+# shared Gaza point (each <= 11.5px from it, on Egypt/Saudi/Turkey around
+# the Levant); 10/13/9 are small nudges on western Europe; 11/12 on
+# eastern Europe/Russia; 4/5/6/7/8 on or just offshore Arabia/Iran.
+# Pins 4 and 5 sit just off Arabia's south coast (Ethiopia / Gulf of
+# Aden, 3-4px off the lobe) because the lobe is too small for five
+# mutually 15px-separated pins -- the closest honest fit; everything
+# else is on its home landmass.
+PIN_NUDGE = {1: (-8, 9), 2: (8, 5), 3: (-4, -7), 4: (-5, 8),
+             5: (9, 7), 6: (12, -4), 7: (4, 4), 8: (2, -8),
+             9: (-8, 5), 10: (6, 3), 11: (-6, -9), 12: (7, -5),
+             13: (-4, 0)}
 
-TABS = [("M. EAST & N. AFRICA", 5, (168, 30, 38)),
-        ("EUROPE", 5, NAVY),
-        ("N. AMERICA", 5, (110, 60, 130)),
-        ("LATIN AMERICA", 5, (20, 120, 120)),
-        ("E. & S. ASIA", 5, (46, 125, 70)),
-        ("SE ASIA", 5, (0, 90, 160)),
-        ("AFRICA & OCEANIA", 5, (100, 100, 100))]
+TABS = [("MIDDLE EAST", 8, (168, 30, 38)),
+        ("EUROPE", 8, NAVY),
+        ("ASIA", 7, (110, 60, 130)),
+        ("N. AMERICA", 7, (20, 120, 120)),
+        ("LATIN AMERICA", 5, (46, 125, 70)),
+        ("AFRICA", 6, (0, 90, 160)),
+        ("OCEANIA & PACIFIC", 4, (100, 100, 100))]
 
-# Brief number -> region tab color (Mana order 29 Nov 21:35 WIB:
-# "nomor 14-35 kasih warna warni"). Counts match the BRIEFS grouping
-# (MENA 3, Europe 2, N. America 3, Latin America 3, E. & S. Asia 4,
-# SE Asia 4, Africa & Oceania 3); index n-14. Only the number is
-# colored; city + brief text stay INK.
-BRIEF_COLORS = ([TABS[0][2]] * 3 + [TABS[1][2]] * 2 + [TABS[2][2]] * 3 +
-                [TABS[3][2]] * 3 + [TABS[4][2]] * 4 + [TABS[5][2]] * 4 +
-                [TABS[6][2]] * 3)
+# Brief number -> region tab color. Counts match the BRIEFS grouping
+# (Europe 3, Asia 7, N. America 7, Latin America 5, Africa 6,
+# Oceania & Pacific 4); index n-14. Only the number is colored;
+# city + brief text stay INK. (Middle East has no briefs: all 8 of
+# its stories are heroes/cards 1-8.)
+BRIEF_COLORS = ([TABS[1][2]] * 3 + [TABS[2][2]] * 7 + [TABS[3][2]] * 7 +
+                [TABS[4][2]] * 5 + [TABS[5][2]] * 6 + [TABS[6][2]] * 4)
 
-UTC_ITEMS = ("LA quake shakes coast · Saudi intercepts Houthi missiles · "
-             "Russia-Ukraine drone strikes · Duterte ICC trial begins")
+UTC_ITEMS = ("M7.5 quake off the Aleutians · Houthi missiles intercepted · "
+             "Spain's right wins election · Ebola deaths pass 6,000")
 
-DATE_CHECK_ITEMS = ("29 Nov — M5.0 quake off Los Angeles · "
-                    "29 Nov — Saudi coalition intercepts Houthi missiles · "
-                    "29 Nov — Duterte ICC trial begins")
+DATE_CHECK_ITEMS = ("29 Nov — M7.5 quake off the Aleutians · "
+                    "29 Nov — Houthi missiles intercepted over Jazan · "
+                    "29 Nov — Spain's right wins snap election")
 
+
+# ---------------------------------------------------------------- new scenes (v4)
+SERIF_I = FB + "LiberationSerif-Italic.ttf"
+RULE = (200, 190, 170)  # thin separator grey
+
+
+def scene21_note(s):
+    """Bahrain protest note: ministry building, Bahrain + Lebanon flags,
+    desk with a sealed envelope handed over by a diplomat."""
+    s.R(0, 0, 1, 0.42, (150, 195, 230))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # ministry building with columns + pediment, filling the middle
+    s.R(0.04, 0.42, 0.96, 0.72, (215, 205, 185))
+    s.P([(0.02, 0.42), (0.50, 0.28), (0.98, 0.42)], fill=(150, 140, 120))
+    for fx in (0.10, 0.24, 0.38, 0.52, 0.66, 0.80):
+        s.R(fx, 0.44, fx + 0.035, 0.72, (240, 235, 220))
+    s.R(0.44, 0.56, 0.56, 0.72, (60, 60, 70))
+    s.R(0.04, 0.42, 0.96, 0.46, (200, 185, 155))
+    # Bahrain flag (red/white serrated) on a pole, left
+    s.flagpole(0.08, 0.10, 0.42)
+    s.R(0.08, 0.10, 0.30, 0.30, (255, 255, 255))
+    s.P([(0.08, 0.10), (0.16, 0.14), (0.08, 0.18), (0.16, 0.22),
+         (0.08, 0.26), (0.16, 0.30), (0.30, 0.30), (0.30, 0.10)],
+        fill=(206, 17, 38))
+    # Lebanon flag (red-white-red + cedar) on a pole, right
+    s.flagpole(0.70, 0.10, 0.42)
+    s.R(0.70, 0.10, 0.92, 0.30, (255, 255, 255))
+    s.R(0.70, 0.10, 0.92, 0.165, (206, 17, 38))
+    s.R(0.70, 0.235, 0.92, 0.30, (206, 17, 38))
+    s.P([(0.81, 0.17), (0.82, 0.20), (0.84, 0.19), (0.83, 0.22),
+         (0.85, 0.22), (0.82, 0.235), (0.80, 0.235), (0.79, 0.22),
+         (0.81, 0.22), (0.80, 0.19), (0.82, 0.20)], fill=(0, 122, 61))
+    # desk + sealed envelope + red wax seal, foreground
+    s.R(0.18, 0.78, 0.82, 0.88, (110, 75, 45))
+    s.R(0.30, 0.66, 0.52, 0.78, (255, 255, 255), outline=(120, 120, 120),
+        width=1)
+    s.LN(0.33, 0.69, 0.49, 0.69, (40, 40, 40), width=1)
+    s.LN(0.33, 0.72, 0.49, 0.72, (40, 40, 40), width=1)
+    s.LN(0.33, 0.75, 0.43, 0.75, (40, 40, 40), width=1)
+    s.EC(0.41, 0.72, 0.022, 0.022 * s.w / s.h, (206, 17, 38))
+    s.EC(0.41, 0.72, 0.012, 0.012 * s.w / s.h, (150, 10, 25))
+    # second envelope + inkwell on the desk
+    s.R(0.56, 0.70, 0.72, 0.78, (240, 235, 220), outline=(120, 120, 120),
+        width=1)
+    s.LN(0.58, 0.73, 0.70, 0.73, (40, 40, 40), width=1)
+    s.R(0.76, 0.74, 0.80, 0.78, (30, 30, 40))
+    # diplomat in a dark suit handing the envelope over
+    s.person(0.12, 0.98, (30, 30, 40), s=1.15)
+    s.LN(0.13, 0.82, 0.22, 0.78, (232, 180, 140), width=3)
+    s.person(0.90, 0.98, (60, 60, 90), s=1.15)
+    s.LN(0.89, 0.82, 0.80, 0.78, (232, 180, 140), width=3)
+    # ground + carpet runner
+    s.R(0, 0.88, 1, 1, (150, 140, 120))
+    s.R(0.30, 0.88, 0.70, 1.0, (140, 40, 40))
+
+
+def scene22_press(s):
+    """West Bank journalist: big video camera on a tripod, PRESS vest,
+    stone wall and olive hills behind, dust in the air."""
+    s.R(0, 0, 1, 0.40, (150, 195, 230))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # olive hills + trees
+    s.P([(0, 0.40), (0.3, 0.28), (0.6, 0.40)], fill=(120, 150, 90))
+    s.P([(0.55, 0.40), (0.8, 0.30), (1, 0.40)], fill=(105, 135, 80))
+    for fx, fy in [(0.12, 0.30), (0.38, 0.26), (0.66, 0.32), (0.88, 0.28)]:
+        s.LN(fx, 0.40, fx, fy, (90, 60, 35), width=3)
+        s.E(fx - 0.05, fy - 0.06, fx + 0.05, fy, (110, 150, 80))
+    # stone wall across the middle
+    s.R(0, 0.40, 1, 0.62, (180, 165, 140))
+    for fx in (0.05, 0.20, 0.35, 0.50, 0.65, 0.80, 0.95):
+        s.LN(fx, 0.40, fx, 0.62, (140, 125, 105), width=2)
+    s.LN(0, 0.50, 1, 0.50, (140, 125, 105), width=2)
+    # big video camera on a tripod, foreground centre-left
+    s.LN(0.30, 0.98, 0.30, 0.72, (40, 40, 40), width=4)
+    s.LN(0.30, 0.98, 0.20, 0.72, (40, 40, 40), width=3)
+    s.LN(0.30, 0.98, 0.40, 0.72, (40, 40, 40), width=3)
+    s.R(0.16, 0.56, 0.44, 0.72, (30, 30, 35))
+    s.R(0.44, 0.60, 0.52, 0.68, (50, 50, 55))
+    s.EC(0.525, 0.64, 0.028, 0.028 * s.w / s.h, (90, 140, 180),
+         outline=(200, 200, 200), width=2)
+    s.EC(0.20, 0.585, 0.010, 0.010 * s.w / s.h, (220, 40, 40))
+    s.R(0.20, 0.52, 0.34, 0.56, (200, 40, 40))
+    s.d.text((s.X(0.27), s.Y(0.54)), "TV", font=font(SANS_B, 8),
+             fill=(255, 255, 255), anchor="mm")
+    s.R(0.16, 0.72, 0.22, 0.76, (220, 40, 40))
+    # journalist in a blue PRESS vest behind the camera
+    s.person(0.58, 0.98, (30, 90, 180), s=1.2)
+    s.R(0.545, 0.76, 0.615, 0.86, (255, 255, 255), outline=(30, 90, 180),
+        width=1)
+    s.d.text((s.X(0.58), s.Y(0.81)), "PRESS", font=font(SANS_B, 7),
+             fill=(30, 90, 180), anchor="mm")
+    s.LN(0.58, 0.76, 0.58, 0.66, (40, 40, 40), width=2)
+    s.EC(0.58, 0.65, 0.012, 0.012 * s.w / s.h, (30, 30, 30))
+    # second reporter with a handheld mic + camera, right
+    s.person(0.78, 0.98, (200, 60, 40), s=1.1)
+    s.LN(0.78, 0.80, 0.86, 0.70, (40, 40, 40), width=2)
+    s.EC(0.86, 0.69, 0.012, 0.012 * s.w / s.h, (30, 30, 30))
+    s.person(0.90, 0.98, (60, 140, 80), s=1.0)
+    s.R(0.885, 0.78, 0.915, 0.86, (30, 30, 35))
+    # dust clouds + a thrown stone in the air
+    s.cloud(0.14, 0.66, 1.2, fill=(210, 195, 170))
+    s.cloud(0.70, 0.70, 1.0, fill=(215, 200, 175))
+    s.EC(0.52, 0.44, 0.012, 0.012 * s.w / s.h, (120, 110, 100))
+    # ground
+    s.R(0, 0.90, 1, 1, (170, 160, 140))
+
+
+def scene23_rugby(s):
+    """Nations Championship final: stadium bowl, floodlights, crowd,
+    green pitch, blue v green teams, oval ball, H-posts, scoreboard."""
+    s.R(0, 0, 1, 0.42, (110, 150, 200))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.86, 0.11, 0.04)
+    # stadium bowl with floodlights
+    s.P([(0, 0.42), (1, 0.42), (0.92, 0.58), (0.08, 0.58)],
+        fill=(220, 220, 215))
+    s.R(0.04, 0.42, 0.96, 0.48, (60, 80, 110))
+    for fx in (0.10, 0.22, 0.34, 0.46, 0.58, 0.70, 0.82):
+        s.R(fx, 0.43, fx + 0.05, 0.47, (255, 220, 120))
+    for fx in (0.06, 0.94):
+        s.LN(fx, 0.42, fx, 0.26, (60, 60, 60), width=3)
+        s.EC(fx, 0.25, 0.03, 0.03 * s.w / s.h, (255, 240, 180))
+        s.EC(fx, 0.25, 0.05, 0.05 * s.w / s.h, (255, 240, 180))
+    # crowd dots in the stands
+    for fx in (0.12, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.88):
+        for fy, c in [(0.51, (200, 60, 40)), (0.54, (255, 255, 255)),
+                      (0.51, (40, 120, 60))]:
+            s.EC(fx, fy, 0.008, 0.008 * s.w / s.h, c)
+    # scoreboard: FRA v RSA
+    s.R(0.40, 0.30, 0.60, 0.40, (20, 20, 25))
+    s.d.text((s.X(0.50), s.Y(0.35)), "FRA v RSA",
+             font=font(SANS_B, 9), fill=(255, 220, 60), anchor="mm")
+    # green pitch with white lines
+    s.R(0, 0.58, 1, 1, (40, 140, 60))
+    s.LN(0.08, 0.62, 0.92, 0.62, (255, 255, 255), width=2)
+    s.LN(0.08, 0.94, 0.92, 0.94, (255, 255, 255), width=2)
+    s.LN(0.50, 0.58, 0.50, 1.0, (255, 255, 255), width=2)
+    # H-shaped goalposts, left and right
+    for fx in (0.06, 0.94):
+        s.LN(fx, 0.58, fx, 0.78, (255, 255, 255), width=3)
+        s.LN(fx - 0.03, 0.70, fx + 0.03, 0.70, (255, 255, 255), width=3)
+        s.LN(fx - 0.03, 0.70, fx - 0.03, 0.58, (255, 255, 255), width=2)
+        s.LN(fx + 0.03, 0.70, fx + 0.03, 0.58, (255, 255, 255), width=2)
+    # oval ball in the air, centre
+    s.E(0.47, 0.66, 0.53, 0.71, (255, 255, 255), outline=(120, 60, 30),
+        width=1)
+    s.LN(0.485, 0.685, 0.515, 0.685, (120, 60, 30), width=1)
+    # blue team (France) vs green team (South Africa)
+    s.person(0.30, 0.97, (0, 60, 160), s=1.15)
+    s.person(0.42, 0.97, (0, 60, 160), s=1.15)
+    s.person(0.62, 0.97, (0, 130, 60), s=1.15)
+    s.person(0.74, 0.97, (0, 130, 60), s=1.15)
+    # ball carrier reaching out + tackler
+    s.person(0.52, 0.97, (0, 60, 160), s=1.25)
+    s.LN(0.52, 0.76, 0.58, 0.70, (232, 180, 140), width=3)
+    s.person(0.68, 0.97, (220, 180, 40), s=1.1)
+
+
+def scene24_holodomor(s):
+    """Holodomor remembrance: dusk sky, wheat field filling the frame,
+    a lit candle in the foreground, stars coming out."""
+    s.R(0, 0, 1, 0.38, (70, 50, 90))
+    s.R(0, 0.30, 1, 0.42, (140, 80, 70))
+    for fx, fy in [(0.08, 0.08), (0.20, 0.14), (0.34, 0.06), (0.52, 0.10),
+                   (0.68, 0.07), (0.84, 0.12), (0.94, 0.06), (0.44, 0.18)]:
+        s.star5(fx, fy, 0.010, (255, 240, 200))
+    s.EC(0.88, 0.16, 0.04, 0.04 * s.w / s.h, (240, 220, 180))
+    # low sun on the horizon
+    s.EC(0.18, 0.38, 0.05, 0.05 * s.w / s.h, (255, 170, 70))
+    # wheat field: dense stalks with grain heads across the whole frame
+    s.R(0, 0.42, 1, 1, (170, 130, 60))
+    for i in range(14):
+        fx = 0.03 + i * 0.07
+        h = 0.16 + (0.10 if i % 3 == 0 else 0.05 if i % 3 == 1 else 0.0)
+        s.LN(fx, 0.98, fx, 0.98 - h - 0.10, (150, 115, 45), width=2)
+        # grain head: small oval + kernels
+        s.E(fx - 0.014, 0.98 - h - 0.16, fx + 0.014, 0.98 - h - 0.06,
+            (220, 175, 70))
+        for dy in (-0.14, -0.11, -0.08):
+            s.LN(fx - 0.012, 0.98 - h + dy, fx + 0.012, 0.98 - h + dy,
+                 (190, 145, 50), width=1)
+    # second row of shorter stalks, offset
+    for i in range(12):
+        fx = 0.06 + i * 0.08
+        s.LN(fx, 0.98, fx, 0.82, (140, 105, 40), width=2)
+        s.E(fx - 0.011, 0.76, fx + 0.011, 0.82, (210, 165, 65))
+    # lit candle on a small stone, foreground centre
+    s.R(0.44, 0.86, 0.56, 0.92, (150, 140, 125))
+    s.R(0.485, 0.72, 0.515, 0.86, (245, 240, 230))
+    s.P([(0.50, 0.62), (0.52, 0.68), (0.48, 0.68)], fill=(255, 180, 40))
+    s.P([(0.50, 0.65), (0.515, 0.69), (0.485, 0.69)], fill=(255, 230, 120))
+    s.EC(0.50, 0.66, 0.03, 0.03 * s.w / s.h, (255, 200, 90))
+    # a few red poppies among the wheat
+    for fx, fy in [(0.22, 0.88), (0.78, 0.90), (0.66, 0.86)]:
+        s.EC(fx, fy, 0.012, 0.012 * s.w / s.h, (200, 40, 40))
+        s.EC(fx, fy, 0.005, 0.005 * s.w / s.h, (40, 40, 40))
+
+
+def scene25_train(s):
+    """Kim's state visit: red train crossing a viaduct, mountains,
+    station with China + North Korea flags, waiting officials."""
+    s.R(0, 0, 1, 0.40, (150, 195, 230))
+    s.cloud(0.2, 0.08, 1.0)
+    s.cloud(0.68, 0.06, 0.9)
+    s.sun(0.88, 0.12, 0.04)
+    # mountains behind
+    s.P([(0, 0.40), (0.22, 0.16), (0.44, 0.40)], fill=(120, 130, 150))
+    s.P([(0.18, 0.22), (0.22, 0.16), (0.26, 0.22)], fill=(255, 255, 255))
+    s.P([(0.40, 0.40), (0.62, 0.12), (0.84, 0.40)], fill=(100, 112, 135))
+    s.P([(0.58, 0.18), (0.62, 0.12), (0.66, 0.18)], fill=(255, 255, 255))
+    s.P([(0.78, 0.40), (0.92, 0.24), (1, 0.40)], fill=(120, 130, 150))
+    # viaduct + ground
+    s.R(0, 0.40, 1, 1, (170, 160, 140))
+    for fx in (0.08, 0.26, 0.44, 0.62, 0.80, 0.94):
+        s.R(fx, 0.62, fx + 0.04, 0.98, (140, 130, 115))
+    s.R(0, 0.58, 1, 0.64, (120, 110, 95))
+    # red train: locomotive + three cars, windows lit
+    s.R(0.06, 0.44, 0.94, 0.58, (180, 30, 30))
+    s.R(0.06, 0.44, 0.94, 0.48, (220, 60, 60))
+    s.R(0.06, 0.50, 0.20, 0.58, (140, 20, 20))
+    s.R(0.08, 0.46, 0.14, 0.50, (180, 220, 240))
+    for fx in (0.24, 0.32, 0.40, 0.48, 0.56, 0.64, 0.72, 0.80, 0.88):
+        s.R(fx, 0.49, fx + 0.045, 0.55, (255, 240, 180))
+    s.LN(0.06, 0.58, 0.94, 0.58, (40, 40, 40), width=2)
+    for fx in (0.12, 0.28, 0.44, 0.60, 0.76, 0.90):
+        s.EC(fx, 0.585, 0.012, 0.012 * s.w / s.h, (30, 30, 30))
+    # smoke from the locomotive + speed lines
+    s.cloud(0.10, 0.36, 1.2, fill=(230, 230, 235))
+    s.cloud(0.04, 0.30, 1.0, fill=(240, 240, 245))
+    # station platform with China + North Korea flags
+    s.R(0.30, 0.72, 0.70, 0.80, (200, 190, 170))
+    s.flagpole(0.34, 0.66, 0.72)
+    s.R(0.34, 0.66, 0.46, 0.76, (222, 41, 16))
+    s.star5(0.375, 0.695, 0.014, (255, 222, 0))
+    s.flagpole(0.56, 0.66, 0.72)
+    s.R(0.56, 0.66, 0.68, 0.76, (255, 255, 255))
+    s.R(0.56, 0.66, 0.68, 0.695, (0, 60, 160))
+    s.R(0.56, 0.725, 0.68, 0.76, (206, 17, 38))
+    s.EC(0.62, 0.71, 0.014, 0.014 * s.w / s.h, (206, 17, 38))
+    # waiting officials on the platform
+    for fx, shirt in [(0.38, (30, 30, 30)), (0.48, (30, 30, 30)),
+                      (0.64, (60, 60, 90))]:
+        s.person(fx, 0.80, shirt, s=0.9)
+    # red carpet on the platform
+    s.R(0.30, 0.80, 0.70, 0.84, (180, 30, 30))
+
+# ---------------------------------------------------------------- v4 content
+# All words from Mana's 40-story summary (stories-mana-29nov-v3.md).
+# Edition date ASSUMED "Sunday 29 November 2026" — flag to Mana at preview.
+PILL_OFFICIAL = ("OFFICIAL", GREEN, (255, 255, 255))
+PILL_REPORT = ("REPORT", (140, 40, 40), (255, 255, 255))
+PILL_CLAIM = ("CLAIM", (200, 45, 45), (255, 255, 255))
+
+HEROES4 = [
+    ("GAZA · STABILISATION", "TRIAL FORCE",
+     "Israel approves Gaza stabilisation force",
+     "Trial US-led force will disarm Hamas.",
+     "First force to disarm Hamas.",
+     "Israeli government", PILL_OFFICIAL),
+    ("GAZA · AID", "2 KILLED",
+     "MSF staff killed in Gaza clinic strike",
+     "UN aid chief condemns the strike on an MSF clinic; two aid workers dead.",
+     "Two MSF medics killed.",
+     "UN · Tom Fletcher · MSF", PILL_OFFICIAL),
+    ("SAUDI ARABIA · DEFENCE", "INTERCEPTED",
+     "Saudi intercepts Houthi missiles",
+     "Coalition says it destroyed Houthi ballistic missiles aimed at Saudi Arabia.",
+     "Coalition: missiles destroyed.",
+     "Saudi-led coalition", PILL_CLAIM),
+]
+HERO_SCENES4 = [scene14_force, scene4, scene1]
+
+SIDEBAR4 = [
+    ("24", "killed in Myanmar school-bus crash"),
+    ("11", "workers killed in Balochistan"),
+    ("140", "Russian drones launched at Ukraine"),
+    ("6.2", "Kamchatka quake magnitude"),
+    ("8", "soldiers killed in Peru helicopter crash"),
+    ("11/22", "KMT mayoral wins in Taiwan"),
+]
+
+CARDS4 = [
+    ("JERUSALEM · POLITICS", "POWER SHARE",
+     "Netanyahu offers Eisenkot power share",
+     "PM offers rival Eisenkot a power-sharing deal, asking months more on Iran.",
+     "Rotation offer still on the table.",
+     "Netanyahu · Eisenkot", PILL_REPORT, scene7),
+    ("BAHRAIN · DIPLOMACY", "PROTEST NOTE",
+     "Bahrain protests to Lebanon over remarks",
+     "Bahrain summons Lebanon's envoy and hands over a formal protest note.",
+     "Protest note delivered in Beirut.",
+     "Bahrain foreign ministry", PILL_OFFICIAL, scene21_note),
+    ("WEST BANK · PRESS", "PROBE OPENED",
+     "Settlers attack Spanish TV journalist",
+     "Police open a probe after settlers attack journalist Laura de Chiclana.",
+     "Police open an investigation.",
+     "Israeli police · Laura de Chiclana", PILL_OFFICIAL, scene22_press),
+    ("MADRID · ELECTION", "PP + VOX",
+     "Spain's right wins snap election",
+     "PP and Vox projected to win a majority, ending eight years of Sánchez.",
+     "Sánchez era ends after eight years.",
+     "PP · Vox · Sánchez", PILL_OFFICIAL, scene8),
+    ("ZAPORIZHZHIA · WAR", "140 DRONES",
+     "Ukraine hits Russian drone command",
+     "Kyiv strikes a drone command post and oil sites in Tatarstan and Samara.",
+     "140 drones fired at Ukraine.",
+     "Ukrainian forces · Russian forces", PILL_REPORT, scene3),
+    ("KAMCHATKA · QUAKE", "M6.2",
+     "M6.2 quake shakes Kamchatka",
+     "Russia's geophysics agency reports a magnitude 6.2 quake on Kamchatka.",
+     "Magnitude 6.2, Russian Far East.",
+     "Russian Academy of Sciences", PILL_OFFICIAL, scene2),
+    ("TIRANA · PROTEST", "8 HURT",
+     "Student protest turns violent in Tirana",
+     "Anti-government student protests turn into clashes that hurt eight.",
+     "Eight hurt, three arrested.",
+     "Student protesters", PILL_REPORT, scene13),
+    ("LONDON · RUGBY", "FIRST FINAL",
+     "France face South Africa in first final",
+     "France and South Africa meet in the first Nations Championship final.",
+     "First Nations Championship final.",
+     "Nations Championship", PILL_OFFICIAL, scene23_rugby),
+    ("KYIV · MEMORY", "1932–1933",
+     "World marks Holodomor famine tragedy",
+     "The world and Europe mark the 1932–1933 Holodomor famine in Ukraine.",
+     "Famine of 1932–1933 remembered.",
+     "International community", PILL_REPORT, scene24_holodomor),
+    ("BEIJING · DIPLOMACY", "STATE VISIT",
+     "Kim accepts invite to visit China",
+     "Kim accepts Xi Jinping's invite for a state visit, after turning down Trump.",
+     "State visit to China soon.",
+     "Kim Jong-un · Xi Jinping", PILL_REPORT, scene25_train),
+]
+
+# (n, city, headline, pill-or-None) — pills only where the summary supports
+# one: 17 = unnamed investigation report, 22 = unnamed observers/activists,
+# 23 = unnamed global report -> SOURCES. 14 is unofficial results (caveat,
+# not a source type) -> no pill.
+PILL_SOURCES = ("SOURCES", (110, 80, 130), (255, 255, 255))
+BRIEFS4 = [
+    (14, "TAIPEI", "KMT wins 11 of 22 mayoral races", None),
+    (15, "MANDALAY", "School bus plunges into ravine, 24 dead", None),
+    (16, "BAGO", "Nationalists protest ICJ genocide ruling", None),
+    (17, "TOKYO", "LDP funding scandal shadows Takaichi", PILL_SOURCES),
+    (18, "HONG KONG", "Fire guts logistics warehouse", None),
+    (19, "KOHLU", "Gunmen kill 11 workers in Balochistan", None),
+    (20, "RIYADH", "Pakistan sends troops to Saudi Arabia", None),
+    (21, "NEW DELHI", "India pushes bigger parliament, women's quota", None),
+    (22, "DHAKA", "Fears of political violence grow in Bangladesh", PILL_SOURCES),
+    (23, "ASIA", "Illegal gold rush spreads deadly disease", PILL_SOURCES),
+    (24, "LOS ANGELES", "El Niño storm threatens floods", None),
+    (25, "WASHINGTON", "Nvidia chief faces Congress on China chips", None),
+    (26, "SPACE X", "Musk: Google eyes SpaceX compute", None),
+    (27, "NEW YORK", "MLB faces strike and lockout threat", None),
+    (28, "MEXICO CITY", "UN rapporteur arrives in Mexico", None),
+    (29, "BOSTON", "Storm disrupts East Coast travel", None),
+    (30, "AYACUCHO", "Peru helicopter crash kills 8", None),
+    (31, "LIMA", "El Niño floods hit Peru and Ecuador", None),
+    (32, "BUENOS AIRES", "El Al launches first Israel–Argentina flight", None),
+    (33, "LATIN AMERICA", "Press freedom under pressure in Latin America", None),
+    (34, "COSTA RICA", "Costa Rica's UN envoy ban stirs debate", None),
+    (35, "SOUTH KIVU", "M23 clashes displace thousands in South Kivu", None),
+    (36, "DARFUR", "Famine worsens in Darfur and Kordofan", None),
+    (37, "SOUTH AFRICA", "ANC official dies in N4 crash", None),
+    (38, "NIGERIA", "Nigeria election body faces pressure", None),
+    (39, "GUINEA-BISSAU", "Guinea-Bissau delays vote to 2028", None),
+    (40, "COMOROS", "Comoros agrees new IMF deal", None),
+]
+
+TABS4 = [("TIMUR TENGAH", 6, (168, 30, 38)),
+         ("EROPA", 6, NAVY),
+         ("ASIA TIMUR & TENGGARA", 6, (110, 60, 130)),
+         ("ASIA SELATAN", 5, (0, 90, 160)),
+         ("AMERIKA UTARA", 6, (20, 120, 120)),
+         ("AMERIKA LATIN", 5, (46, 125, 70)),
+         ("AFRIKA", 6, (100, 100, 100))]
+
+TICKER4 = ("Israel approves Gaza stabilisation force · "
+           "Spain's right wins election · M6.2 quake hits Kamchatka")
+UTC_ITEMS4 = ["Israel approves Gaza force", "Spain's right wins election",
+              "M6.2 quake hits Kamchatka", "Taiwan local vote splits",
+              "Peru helicopter crash kills 8"]
+DATE_CHECK_TEXT4 = ("Every story on this page happened, or was first "
+                    "reported, on Sunday 29 November 2026. All 40 items "
+                    "come from Mana's 29 Nov summary.")
+
+# (n, lon, lat) — illustrated stories 1-13. 1/2 Gaza, 4 Jerusalem,
+# 6 West Bank are one tight Levant cluster; nudges spread them.
+PINS4 = [
+    (1, 34.45, 31.50), (2, 34.45, 31.50), (3, 42.55, 16.90),
+    (4, 35.21, 31.77), (5, 35.50, 33.89), (6, 35.20, 31.90),
+    (7, -3.70, 40.40), (8, 35.18, 47.85), (9, 158.65, 53.02),
+    (10, 19.82, 41.33), (11, -0.13, 51.50), (12, 30.52, 50.45),
+    (13, 116.41, 39.90),
+]
+PIN_NUDGE4 = {1: (0, 6), 2: (-8, -1), 3: (0, 0), 4: (8, 2),
+              5: (0, -2), 6: (9, -8), 7: (0, 0), 8: (0, 0),
+              9: (0, 0), 10: (0, 0), 11: (0, 0), 12: (-3, -4),
+              13: (0, 0)}
+# Optimizer-verified (pins-v4c.py, simulated annealing, seeded, 6 restarts,
+# map 340x162, top 810): min pairwise 9.5px (pins 2/5), max displacement
+# 12.0px (pin 6).
+# r=7 badges are geometrically impossible on this 340x120 map (10 of 13
+# pins sit in a ~50x25px Europe/Middle-East region), so r=4 square pins
+# (8px) are used, as in v3. All pins on land, right region; Levant pins
+# 1/2/4/5/6 are displaced up to 12px (~12-18 deg) — the honest best fit.
+# Blue dots: brief stories 14-40 (approximate city coords, r=2).
+DOTS4 = [
+    (121.56, 25.03), (96.15, 21.98), (96.48, 17.34), (139.69, 35.68),
+    (114.17, 22.32), (69.25, 29.90), (46.68, 24.71), (77.21, 28.61),
+    (90.41, 23.81), (100.0, 15.0), (-118.24, 34.05), (-77.04, 38.90),
+    (-99.0, 31.0), (-74.01, 40.71), (-99.13, 19.43), (-71.06, 42.36),
+    (-74.22, -13.16), (-77.04, -12.05), (-58.38, -34.60), (-70.0, -15.0),
+    (-84.09, 9.93), (29.0, -3.0), (24.5, 13.0), (28.05, -26.20),
+    (8.0, 9.0), (-15.60, 11.86), (43.87, -11.65),
+]
+
+
+def why_line(d, x, y, w, why):
+    """One-line 'WHY IT MATTERS ...' — red bold label + regular text.
+    Only for heroes (shortened texts, width checked by hand)."""
+    f1 = font(SANS_B, 9)
+    f2 = font(SANS, 10)
+    lab = "WHY IT MATTERS "
+    d.text((x, y), lab, font=f1, fill=RED)
+    lw = d.textlength(lab, font=f1)
+    d.text((x + lw, y), why, font=f2, fill=INK)
+
+
+def why_block(d, x, y, w, why):
+    """'WHY IT MATTERS ...' wrapped to <=2 lines, red bold label + red
+    left bar (reference style). Returns the y below the block."""
+    f1 = font(SANS_B, 9)
+    f2 = font(SANS, 10)
+    lab = "WHY IT MATTERS "
+    # wrap with a 16px margin: the bold label is wider than the regular
+    # font the wrapper measures with, so the drawn line never overshoots
+    lines = wrap(d, lab + why, f2, w - 16)[:2]
+    yy = y
+    first = True
+    for ln in lines:
+        if first:
+            d.text((x + 8, yy), lab, font=f1, fill=RED)
+            lw = d.textlength(lab, font=f1)
+            d.text((x + 8 + lw, yy), ln[len(lab):], font=f2, fill=INK)
+            first = False
+        else:
+            d.text((x + 8, yy), ln, font=f2, fill=INK)
+        yy += 12
+    d.rectangle([x, y, x + 3, yy - 2], fill=RED)
+    return yy
+
+
+def mini_pill(d, x, y, spec):
+    """Tiny inline pill for briefs (height 9, fits a 9.5px row)."""
+    label, bg, fg = spec
+    f = font(SANS_B, 7)
+    w = int(d.textlength(label, font=f)) + 8
+    d.rounded_rectangle([x, y, x + w, y + 9], radius=2, fill=bg)
+    d.text((x + 4, y + 1), label, font=f, fill=fg)
+    return w
+
+
+def square_pin4(d, cx, cy, n):
+    """Red square map pin, 8x8, white number (reference style)."""
+    f = font(SANS_B, 7)
+    t = str(n)
+    r = 4
+    d.rectangle([cx - r, cy - r, cx + r, cy + r], fill=RED,
+                outline=(255, 255, 255), width=1)
+    d.text((cx - d.textlength(t, font=f) / 2, cy - 5), t, font=f,
+           fill=(255, 255, 255))
+
+
+def square_badge(d, x, y, n):
+    """White square badge with dark number (reference style)."""
+    f = font(SANS_B, 12)
+    t = "%02d" % n
+    d.rectangle([x, y, x + 26, y + 20], fill=(255, 255, 255),
+                outline=(40, 40, 40), width=1)
+    d.text((x + 13 - d.textlength(t, font=f) / 2, y + 4), t, font=f,
+           fill=INK)
+
+
+def pill_at(d, x_right, y, spec):
+    label, bg, fg = spec
+    f = font(SANS_B, 9)
+    w = int(d.textlength(label, font=f)) + 12
+    d.rounded_rectangle([x_right - w, y, x_right, y + 15], radius=3,
+                        fill=bg)
+    d.text((x_right - w + 6, y + 2), label, font=f, fill=fg)
+    return w
+
+
+# ---------------------------------------------------------------- v4 layout
+# Reference: "THE WORLD ON ONE PAGE — Friday 27 November 2026" (the layout
+# Mana sent 1 Dec ~01:59 WIB). Same sections, order and proportions; OUR
+# content (40 stories, 29 Nov 2026, 7 regions). The reference's words,
+# stories, numbers and date are never copied. Geometry (y): top line 6,
+# masthead 18-76, ticker 80-94, tabs 98-118, UTC strip 122-142,
+# heroes+sidebar 146-362, cards row1 368-560, row2 564-756,
+# Also-on 762-780 (ONE combined heading "27 MORE STORIES ALSO ON SUNDAY
+# 29 NOVEMBER", per the user's correction 1 Dec 02:27 WIB), briefs 786-918,
+# map heading 786, map 810-972,
+# DATE CHECK 924-972, footer 982-1004.
 
 def main():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
 
-    # 1. Top line (small, on the paper — NOT a navy masthead bar)
+    # 1. Top line: paper name left, story count right (red)
     f = font(SANS_B, 11)
-    d.text((M, 6), "THE WORLD ON ONE PAGE", font=f, fill=INK)
-    t = ("35 STORIES · 7 REGIONS · 22 FIELDS · EVERY ONE FROM "
-         "SUNDAY 29 NOVEMBER 2026")
-    d.text((W - M - d.textlength(t, font=f), 6), t, font=f, fill=INK)
+    d.text((M, 6), "THE WORLD ON ONE PAGE", font=f, fill=NAVY)
+    t = "40 STORIES · 7 REGIONS · EVERY ONE FROM SUNDAY 29 NOVEMBER 2026"
+    f2 = font(SANS_B, 10)
+    d.text((W - M - d.textlength(t, font=f2), 7), t, font=f2, fill=RED)
 
-    # 2. Big serif date
-    f = font(SERIF_B, 36)
-    t = "Sunday 29 November 2026"
-    d.text(((W - d.textlength(t, font=f)) / 2, 22), t, font=f, fill=NAVY)
+    # 2. Masthead: huge navy serif date, centred
+    size = 58
+    while size > 40:
+        fdate = font(SERIF_B, size)
+        t = "Sunday 29 November 2026"
+        if d.textlength(t, font=fdate) <= 940:
+            break
+        size -= 2
+    d.text((W / 2 - d.textlength(t, font=fdate) / 2, 18), t, font=fdate,
+           fill=NAVY)
 
-    # 3. Red italic ticker
-    f = font(SANS_I, 13)
-    t = ("Saudi coalition intercepts Houthi missiles · M5.0 quake rattles "
-         "Los Angeles · Russia-Ukraine drone strikes kill 3")
-    d.text(((W - d.textlength(t, font=f)) / 2, 66), t, font=f, fill=RED)
+    # 3. Red italic serif ticker, centred
+    ft = font(SERIF_I, 14)
+    w = d.textlength(TICKER4, font=ft)
+    d.text((W / 2 - w / 2, 80), TICKER4, font=ft, fill=RED)
 
-    # 4. Region tabs
+    # 4. Region tabs (7, counts sum to 40)
     tw = CW / 7
-    y = 86
-    for i, (name, n, col) in enumerate(TABS):
+    y = 98
+    for i, (name, n, col) in enumerate(TABS4):
         x = M + i * tw
-        d.rounded_rectangle([x + 2, y, x + tw - 2, y + 22], radius=4, fill=col)
+        d.rounded_rectangle([x + 2, y, x + tw - 2, y + 20], radius=4,
+                            fill=col)
         t = f"{name} {n}"
         fs = 11
-        f = font(SANS_B, fs)
-        while d.textlength(t, font=f) > tw - 8 and fs > 8:
+        ff = font(SANS_B, fs)
+        while d.textlength(t, font=ff) > tw - 8 and fs > 8:
             fs -= 1
-            f = font(SANS_B, fs)
-        d.text((x + tw / 2 - d.textlength(t, font=f) / 2, y + 4), t,
-               font=f, fill=(255, 255, 255))
+            ff = font(SANS_B, fs)
+        d.text((x + tw / 2 - d.textlength(t, font=ff) / 2, y + 4), t,
+               font=ff, fill=(255, 255, 255))
 
-    # 5. SUNDAY IN UTC strip (no invented times)
-    # Fill is NAVY (Mana 29 Nov ~21:55 WIB: the (30,30,30) dark-grey
-    # strip above the sidebar read as BLACK in the sidebar background;
-    # make it the same navy as the sidebar itself).
-    y = 112
-    d.rectangle([M, y, W - M, y + 22], fill=NAVY)
-    d.text((M + 8, y + 4), "SUNDAY IN UTC", font=font(SANS_B, 11), fill=GOLD)
-    d.text((M + 130, y + 4), UTC_ITEMS, font=font(SANS, 11),
-           fill=(255, 255, 255))
+    # 5. UTC strip (navy): label + story items, NO clock times
+    d.rectangle([M, 122, W - M, 142], fill=NAVY)
+    f = font(SANS_B, 11)
+    x = M + 8
+    d.text((x, 127), "SUNDAY IN UTC", font=f, fill=GOLD)
+    x += d.textlength("SUNDAY IN UTC", font=f) + 14
+    f3 = font(SANS, 11)
+    fd = font(SANS_B, 11)
+    for i, item in enumerate(UTC_ITEMS4):
+        if i:
+            d.text((x, 127), "·", font=fd, fill=GOLD)
+            x += d.textlength("·", font=fd) + 8
+        d.text((x, 127), item, font=f3, fill=(255, 255, 255))
+        x += d.textlength(item, font=f3) + 8
 
-    # 6-7. Heroes 1-3 + numbers sidebar
-    # Content inset: each hero's content starts 4px inside its box left
-    # edge and is 256px wide, so the 3px box lines keep >=2px of paper
-    # from every glyph (the old content grid stepped hw+4 while the box
-    # grid steps hw, so hero 1's header started ON its left line and
-    # hero 2's tag/badge ended ON its right line). Header sits 2px
-    # below the box top so the top line clears the capitals by 2px.
-    hero_y = 138
-    hero_h = 236
-    side_w = 200
-    heroes_w = CW - side_w - 8
-    hw = heroes_w / 3
-    for i, (city, tag, fact, hl, sm, why) in enumerate(HEROES):
-        hx = M + i * hw + 4
-        header_row(d, hx, hero_y + 2, 256, city, tag)
-        sc = S(d, hx, hero_y + 18, hx + 256, hero_y + 96)
-        SCENES[i](sc)
-        num_badge(d, hx + 13, hero_y + 31, i + 1)
-        fact_badge(d, hx + 256, hero_y + 22, fact)
-        card_body(d, hx, hero_y + 102, 256, hl, sm, why=why,
-                  hf_size=16, sf_size=11)
-    # thick black marker boxes, one per hero card (Mana's sketch):
-    # adjacent heroes share the mid-gap edge; hero 3 stops 2px short
-    # of the sidebar (its box edge sits mid-gap) and the sidebar box
-    # shares that same edge, so the two 3px lines coincide exactly
-    # like adjacent cards share an edge (no 5px merged band).
-    card_box(d, M, hero_y, M + hw, hero_y + hero_h)
-    card_box(d, M + hw, hero_y, M + 2 * hw, hero_y + hero_h)
-    card_box(d, M + 2 * hw, hero_y, M + 3 * hw + 6, hero_y + hero_h)
-    # sidebar
-    sx = W - M - side_w
-    d.rectangle([sx, hero_y, W - M, hero_y + hero_h], fill=NAVY)
-    d.text((sx + 10, hero_y + 6), "THE DAY IN NUMBERS",
-           font=font(SANS_B, 12), fill=GOLD)
-    fcap = font(SANS, 9)
-    if max(d.textlength(c, font=fcap) for _, c in NUMBERS) > side_w - 20:
-        fcap = font(SANS, 8)
-    yy = hero_y + 28
-    for big, cap in NUMBERS:
-        d.text((sx + 10, yy), big, font=font(SANS_B, 15),
-               fill=(255, 255, 255))
-        yy += 18
-        d.text((sx + 10, yy), cap, font=fcap, fill=(200, 205, 215))
-        yy += 15
-    # thick PAPER-cream box around the whole sidebar (Mana correction
-    # 29 Nov ~21:47 WIB: the box stays — only its colour changes from
-    # black to the page background; ref4 geometry unchanged).
-    sidebar_box(d, M + 3 * hw + 6, hero_y, W - M, hero_y + hero_h)
-    hero_end = hero_y + hero_h
+    # 6. Heroes 1-3 + THE DAY IN NUMBERS sidebar (4 columns)
+    hw = CW / 4  # 250
+    for i, (city, fact, hl, sm, why, src, pill_spec) in enumerate(HEROES4):
+        x = M + i * hw
+        sc = S(d, x + 2, 146, x + hw - 2, 242)
+        HERO_SCENES4[i](sc)
+        square_badge(d, x + 6, 150, i + 1)
+        fact_badge(d, x + hw - 2, 150, fact)
+        d.text((x + 2, 246), city, font=font(SANS_B, 11), fill=INK)
+        pill_at(d, x + hw - 2, 245, pill_spec)
+        y = text_block(d, x + 2, 262, hl, font(SERIF_B, 20), INK,
+                       hw - 8, 23, max_lines=2)
+        text_block(d, x + 2, 312, sm, font(SANS, 11), (60, 60, 60),
+                   hw - 8, 13, max_lines=2)
+        why_line(d, x + 2, 338, hw - 8, why)
+        d.text((x + 2, 352), src, font=font(SANS, 9), fill=GREY)
+    for i in (1, 2, 3):
+        d.line([M + i * hw, 146, M + i * hw, 362], fill=RULE, width=1)
+    # sidebar (navy)
+    sx0 = M + 3 * hw
+    d.rectangle([sx0, 146, W - M, 362], fill=NAVY)
+    d.text((sx0 + 10, 152), "THE DAY IN NUMBERS", font=font(SANS_B, 13),
+           fill=GOLD)
+    for k, (big, cap) in enumerate(SIDEBAR4):
+        y = 178 + k * 30
+        d.text((sx0 + 10, y), big, font=font(SERIF_B, 22), fill=GOLD)
+        bw = d.textlength(big, font=font(SERIF_B, 22))
+        text_block(d, sx0 + 18 + bw, y + 2, cap, font(SANS, 10),
+                   (255, 255, 255), hw - 30 - bw, 12, max_lines=2)
+    d.line([M, 364, W - M, 364], fill=RULE, width=1)
 
-    # 8. Cards 4-13, 2 rows x 5 cols
-    # Content inset 4px (was 3px) + header 2px below the box top, so
-    # the 3px box lines keep >=2px of paper from every glyph on the
-    # left and top sides (old inset left only 1px of paper on the left
-    # and 0px on top). Right edges unchanged, so right gaps stay 3px.
-    cw = CW / 5
-    row_h = 160
-    for r in range(2):
-        y0 = hero_end + 8 + r * row_h
-        for c in range(5):
-            i = r * 5 + c
-            city, tag, fact, hl, sm = CARDS[i]
-            x = M + c * cw
-            header_row(d, x + 4, y0 + 2, cw - 9, city, tag)
-            sc = S(d, x + 4, y0 + 16, x + cw - 5, y0 + 60)
-            SCENES[3 + i](sc)
-            num_badge(d, x + 17, y0 + 29, 4 + i)
-            fact_badge(d, x + cw - 5, y0 + 20, fact)
-            card_body(d, x + 4, y0 + 66, cw - 9, hl, sm,
-                      hf_size=13, sf_size=10)
-    # thick black marker boxes, one per card 4-13: cell bounds, so
-    # neighbours share a vertical side and each row's top/bottom
-    # edge runs continuous. (The old faint row-0 divider line is
-    # gone — the box edges replace it.)
-    for r in range(2):
-        y0 = hero_end + 8 + r * row_h
-        for c in range(5):
-            card_box(d, M + c * cw, y0, M + (c + 1) * cw, y0 + row_h)
-    cards_end = hero_end + 8 + 2 * row_h
+    # 7. Cards 4-13: 2 rows x 5 cols, scene on top
+    cw = CW / 5  # 200
+    for idx, (city, fact, hl, sm, why, src, pill_spec, scene_fn) in \
+            enumerate(CARDS4):
+        r, c = idx // 5, idx % 5
+        y0 = 368 + r * 196
+        x = M + c * cw
+        sc = S(d, x + 2, y0, x + cw - 2, y0 + 76)
+        scene_fn(sc)
+        square_badge(d, x + 6, y0 + 4, 4 + idx)
+        fact_badge(d, x + cw - 2, y0 + 4, fact)
+        d.text((x + 2, y0 + 80), city, font=font(SANS_B, 10), fill=INK)
+        pill_at(d, x + cw - 2, y0 + 79, pill_spec)
+        y = text_block(d, x + 2, y0 + 94, hl, font(SERIF_B, 15), INK,
+                       cw - 8, 17, max_lines=2)
+        text_block(d, x + 2, y0 + 130, sm, font(SANS, 10), (60, 60, 60),
+                   cw - 8, 12, max_lines=2)
+        why_block(d, x + 2, y0 + 156, cw - 8, why)
+        d.text((x + 2, y0 + 182), src, font=font(SANS, 9), fill=GREY)
+    for c in (1, 2, 3, 4):
+        d.line([M + c * cw, 368, M + c * cw, 756], fill=RULE, width=1)
+    d.line([M, 561, W - M, 561], fill=RULE, width=1)
 
-    # 9. Bottom: briefs left, map right
-    by = cards_end + 6
-    d.line([M, by - 2, W - M, by - 2], fill=(200, 190, 170), width=1)
-    map_w = 340
-    left_w = CW - map_w - 12
-    f = font(SANS_B, 13)
-    d.text((M, by + 2), "ALSO ON SUNDAY 29 NOVEMBER", font=f, fill=INK)
-    d.text((W - M - map_w, by + 2), "WHERE IT HAPPENED", font=f, fill=INK)
-    f2 = font(SANS, 9)
-    t = "22 more stories"
-    d.text((W - M - map_w - 12 - d.textlength(t, font=f2), by + 4), t,
-           font=f2, fill=GREY)
-    t = "pins = story numbers"
-    d.text((W - M - d.textlength(t, font=f2), by + 4), t, font=f2, fill=GREY)
+    # 7b. Thick black divider — the line the user drew on the preview:
+    # solid black, 6px (rows 759-764), full width margin to margin.
+    # Measured band on his markup: y=759-766. Rows 757-767 are empty
+    # in v4 (cards end 756, ALSO ON glyphs start 768), so the line
+    # clears all text above and below.
+    d.rectangle([M, 759, W - M, 764], fill=(0, 0, 0))
 
-    fb = font(SANS, 10)
-    fbn = font(SANS_B, 10)
-    col_w = left_w / 2
-    row_h2 = 14
-    for idx, (n, city, hl) in enumerate(BRIEFS):
-        col = 0 if idx < 11 else 1
-        row = idx % 11
+    # 8. ONE combined ALSO ON heading, in the user's exact word order
+    # (correction 1 Dec 02:27 WIB: "satuin kalimatnya" — the count and the
+    # date are ONE sentence, not two separate elements):
+    # "27 MORE STORIES ALSO ON SUNDAY 29 NOVEMBER"
+    # Whole line in INK (correction 1 Dec 02:29 WIB: "ganti warna nya
+    # jadi hitam" — the red part becomes black, so the combined line is
+    # one color), same font (SERIF_B 24), same baseline, starting at (M, 762).
+    # The separate small red "27 more stories" (SANS_B 11, right-aligned
+    # to x=660) is GONE — the count now lives inside the heading itself.
+    # "WHERE IT HAPPENED" stays below the line as the map's heading (§10).
+    _f = font(SERIF_B, 24)
+    _part1 = "27 MORE STORIES "
+    d.text((M, 762), _part1, font=_f, fill=INK)
+    d.text((M + d.textlength(_part1, font=_f), 762),
+           "ALSO ON SUNDAY 29 NOVEMBER", font=_f, fill=INK)
+
+    # 9. Briefs 14-40: 2 cols (col 1: 14-27, col 2: 28-40)
+    col_w = 324
+    for idx, (n, city, hl, pill_spec) in enumerate(BRIEFS4):
+        col, row = idx // 14, idx % 14
         x = M + col * col_w
-        y = by + 24 + row * row_h2
-        d.text((x, y), f"{n}.", font=fbn, fill=BRIEF_COLORS[n - 14])
-        d.text((x + 24, y), city + " —", font=fbn, fill=INK)
-        cx = x + 24 + d.textlength(city + " — ", font=fbn)
-        d.text((cx, y), hl, font=fb, fill=INK)
-    # map
-    mx0, my0 = W - M - map_w, by + 22
-    mx1, my1 = W - M, by + 22 + 154
+        y = 786 + row * 9.5
+        fnum = font(SANS_B, 9)
+        d.text((x, y), f"{n}.", font=fnum, fill=RED)
+        cx = x + 20
+        d.text((cx, y), city + " — ", font=font(SANS_B, 9), fill=INK)
+        cx += d.textlength(city + " — ", font=font(SANS_B, 9))
+        d.text((cx, y), hl, font=font(SANS, 9), fill=INK)
+        if pill_spec is not None:
+            px = cx + d.textlength(hl, font=font(SANS, 9)) + 5
+            mini_pill(d, px, y, pill_spec)
+
+    # 10. Map heading (moved down from the ALSO ON line in v4c, per the
+    # user's crop) + map (navy bg, cream continents, red pins 1-13,
+    # blue dots 14-40). Map top 810 (was 786 in v4b); bottom stays
+    # 972, aligned with the DATE CHECK box bottom.
+    d.text((672, 786), "WHERE IT HAPPENED", font=font(SERIF_B, 18),
+           fill=INK)
+    mx0, my0, mx1, my1 = 672, 810, W - M, 972
     d.rectangle([mx0, my0, mx1, my1], fill=MAPBG)
     mw, mh = mx1 - mx0, my1 - my0
 
     def proj(lon, lat):
         return (mx0 + (lon + 180) / 360 * mw, my0 + (90 - lat) / 180 * mh)
 
+    for lo in range(-180, 181, 30):
+        x = mx0 + (lo + 180) / 360 * mw
+        d.line([(x, my0), (x, my1)], fill=(35, 55, 85), width=1)
+    for la in range(-60, 91, 30):
+        y = my0 + (90 - la) / 180 * mh
+        d.line([(mx0, y), (mx1, y)], fill=(35, 55, 85), width=1)
     for poly in CONTINENTS:
         d.polygon([proj(lo, la) for lo, la in poly], fill=CREAM)
-    f3 = font(SANS_I, 10)
-    d.text(proj(-20, -45), "ATLANTIC", font=f3, fill=(200, 210, 230))
-    d.text(proj(-165, -35), "PACIFIC OCEAN", font=f3, fill=(200, 210, 230))
-    for n, lo, la in PINS:
+    for lo, la in DOTS4:
         px, py = proj(lo, la)
-        dx, dy = PIN_NUDGE.get(n, (0, 0))
-        num_badge(d, px + dx, py + dy, n)
-    map_end = my1
+        d.ellipse([px - 2, py - 2, px + 2, py + 2], fill=(80, 140, 220),
+                  outline=(255, 255, 255), width=1)
+    for n, lo, la in PINS4:
+        px, py = proj(lo, la)
+        dx, dy = PIN_NUDGE4.get(n, (0, 0))
+        square_pin4(d, px + dx, py + dy, n)
+    # legend just below the enlarged map, above the footer
+    f = font(SANS, 8)
+    d.text((672, 976), "■ numbered: pictured above  ·  ● dot: also on Sunday",
+           font=f, fill=GREY)
 
-    # 10. Date check (height follows the intro text: 1 line here)
-    y = map_end + 6
-    t = ("Every story on this page happened, or was first reported, on "
-         "Sunday 29 November 2026 (in any time zone). All 35 items come "
-         "from Mana's 29 Nov summary of the day's events.")
-    intro_lines = wrap(d, t, font(SANS, 11), CW - 20)
-    items_y = y + 22 + len(intro_lines) * 14 + 4
-    dc_h = items_y - y + 13 + 6
-    d.rectangle([M, y, W - M, y + dc_h], outline=RED, width=2)
-    d.text((M + 10, y + 5), "DATE CHECK", font=font(SANS_B, 12), fill=RED)
-    text_block(d, M + 10, y + 22, t, font(SANS, 11), INK, CW - 20, 14)
-    d.text((M + 10, items_y), DATE_CHECK_ITEMS, font=font(SANS, 10), fill=INK)
+    # 11. DATE CHECK (red box, left ~2/3)
+    d.rectangle([M, 924, 660, 972], outline=RED, width=2)
+    d.text((M + 10, 930), "DATE CHECK", font=font(SANS_B, 12), fill=RED)
+    text_block(d, M + 10, 948, DATE_CHECK_TEXT4, font(SANS, 10), INK,
+               628, 12, max_lines=2)
 
-    # 11. HOW SURE legend + sources
-    y = y + dc_h + 6
-    d.text((M, y), "HOW SURE:", font=font(SANS_B, 11), fill=INK)
-    xx = M + d.textlength("HOW SURE: ", font=font(SANS_B, 11))
-    fdef = font(SANS, 10)
-    for label, bg, fg, defi in [
-            ("OFFICIAL", GREEN, (255, 255, 255),
-             "an authority's own word, count or data"),
-            ("REPORTED", YELLOW, INK, "carried by named outlets"),
-            ("CLAIM", RED, (255, 255, 255), "one side's word, unverified"),
-            ("SOURCES", (90, 50, 140), (255, 255, 255), "unnamed sources")]:
-        w = pill(d, xx, y - 1, label, bg, fg, size=9)
-        xx += w + 4
-        d.text((xx, y), defi, font=fdef, fill=INK)
-        xx += d.textlength(defi, font=fdef) + 10
-    y += 16
-    d.text((M, y), "Sources: Mana's 29 Nov summary · Scenes are drawn "
-           "illustrations, not photographs.", font=font(SANS, 10), fill=GREY)
-
-    # 12. Footer
-    y += 18
-    d.rectangle([M, y, W - M, y + 26], fill=NAVY)
-    f = font(SANS_B, 12)
-    d.text((M + 10, y + 5), "THE WORLD ON ONE PAGE", font=f, fill=GOLD)
-    t = "SUNDAY 29 NOVEMBER 2026 · ONE PAGE"
-    d.text((W - M - 10 - d.textlength(t, font=f), y + 5), t, font=f, fill=GOLD)
+    # 12. Footer: HOW SURE legend + scenes note
+    f = font(SANS, 9)
+    t = ("HOW SURE:  OFFICIAL an authority's own word, count or data  ·  "
+         "REPORTED carried by named outlets  ·  CLAIM one side's word, "
+         "unverified  ·  SOURCES unnamed sources")
+    d.text((M, 986), t, font=f, fill=INK)
+    t2 = "Scenes are drawn illustrations, not photographs."
+    d.text((W - M - d.textlength(t2, font=f), 986), t2, font=f, fill=INK)
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       "entry-ref.png")
+                       "entry-v4e.png")
     img.save(out)
 
 

@@ -2,7 +2,7 @@
 (reference-newspaper layout).
 
 This program copies the finished one-page newspaper front page
-(``entry.png``, 1024x1024, 35 stories from Sunday 29 November 2026)
+(``entry.png``, 1024x1024, 40 stories from Sunday 29 November 2026)
 to ``/output/entry.png`` so the grader can find it.
 
 The image is pre-rendered and shipped with this repository; this
