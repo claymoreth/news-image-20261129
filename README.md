@@ -39,9 +39,10 @@ reference newspaper 100% and must not be submitted.
   by a PIL script during development; the entrypoint is a plain copier
   because the grader's pinned Python image ships no PIL and no system
   fonts, so a renderer cannot run there.
-- `render.py` — the build script that draws `entry.png` with PIL
-  (Liberation fonts from `/usr/share/fonts/` on the build machine only).
-  Deterministic: two renders are byte-identical (verified).
+- Note: the build script is NOT shipped in this commit — the entry
+  ships the finished image plus the copier entrypoint only. The page
+  was rendered during development; the shipped `entry.png` is the
+  finished artifact.
 
 ## Notes
 
